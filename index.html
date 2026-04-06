@@ -277,7 +277,10 @@ section{position:relative;z-index:1;overflow:hidden}
 .cal-hrow{display:grid;grid-template-columns:100px repeat(15,1fr);background:rgba(201,168,76,.05);border-bottom:1px solid rgba(255,255,255,.07)}
 .calhdr{padding:12px 6px;text-align:center;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ghost);border-right:1px solid rgba(255,255,255,.04)}
 .calhdr:last-child{border-right:none}
-.calhdr.td{color:var(--gold);background:rgba(201,168,76,.07)}
+.calhdr.td{color:var(--gold);background:rgba(201,168,76,.09)}
+.calhdr.pd{color:rgba(255,255,255,.22);background:rgba(0,0,0,.12)}
+.calcell.pd{opacity:.32;pointer-events:none;background:rgba(0,0,0,.06)}
+.calcell.td{background:rgba(201,168,76,.06);outline:1px solid rgba(201,168,76,.22)}
 .calrow{display:grid;grid-template-columns:100px repeat(15,1fr);border-bottom:1px solid rgba(255,255,255,.04)}
 .calrow:last-child{border-bottom:none}
 .calplat{padding:12px 14px;border-right:1px solid rgba(255,255,255,.04);background:rgba(0,0,0,.12);display:flex;flex-direction:column;justify-content:center;gap:3px}
@@ -516,7 +519,9 @@ footer::before{content:'⛳';position:absolute;left:50%;top:50%;transform:transl
 .mpill.sm{background:rgba(114,212,138,.15);color:var(--green-ll);border-color:rgba(114,212,138,.3)}
 .mpill.sf{background:rgba(42,184,158,.15);color:#72dcc8;border-color:rgba(42,184,158,.3)}
 .mpill.sl{background:rgba(212,136,42,.15);color:#f4ac68;border-color:rgba(212,136,42,.3)}
-.mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;align-items:center}
+.btn-del{background:rgba(192,68,68,.15);color:#f48888;border:1px solid rgba(192,68,68,.3);padding:8px 16px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-del:hover{background:rgba(192,68,68,.35)}
 
 /* scrollbar */
 ::-webkit-scrollbar{width:5px}
@@ -632,7 +637,7 @@ footer::before{content:'⛳';position:absolute;left:50%;top:50%;transform:transl
 <section id="calendar">
   <div class="wrap">
     <div class="rv d0" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:32px">
-      <div><div class="eyebrow">Sprint 15 Días</div><h2 class="headline">Content <em>Calendario</em></h2><p class="subline">Mar 8–22, 2026. Cada plataforma. Cada día. Clic en posts para marcar como hecho.</p></div>
+      <div><div class="eyebrow">Sprint 15 Días</div><h2 class="headline">Content <em>Calendario</em></h2><p class="subline"><span id="calSubline"></span> · Cada plataforma · Clic en posts para marcar como hecho.</p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px"><button class="btn btn-o" onclick="openModal()">+ Agregar Post</button><button class="btn btn-g" onclick="goTo('generator')">🤖 Generar</button><button class="btn btn-gold" id="btnDlCal" onclick="descargarCal()">📸 Imagen</button><button class="btn btn-o" onclick="archivarCal()">💾 JSON</button></div>
     </div>
     <div class="cal-stats rv d1" id="calStats"></div>
@@ -768,13 +773,17 @@ footer::before{content:'⛳';position:absolute;left:50%;top:50%;transform:transl
 <!-- MODAL -->
 <div id="mbg" onclick="outModal(event)">
   <div class="modal">
-    <div class="mtitle">Programar Contenido</div>
+    <div id="mtitle" class="mtitle">Nuevo Post</div>
     <div class="fg"><label class="fl">Plataforma</label><select class="fs" id="mPlat"><option value="tiktok">📱 TikTok</option><option value="instagram">📸 Instagram</option><option value="email">📧 Email</option><option value="website">🌐 Blog/SEO</option></select></div>
     <div class="fg"><label class="fl">Hook / Título</label><input class="fi" id="mTitle" placeholder="¿Cuál es el hook que detiene el scroll?"/></div>
-    <div class="fg"><label class="fl">Tipo de Contenido</label><div class="pills" id="mpills"><div class="mpill" onclick="sp('e',this)">📚 Educar</div><div class="mpill" onclick="sp('n',this)">🎬 Entretener</div><div class="mpill" onclick="sp('c',this)">💰 Convertirir</div><div class="mpill" onclick="sp('m',this)">🤝 Comunidad</div><div class="mpill" onclick="sp('f',this)">🎭 Faceless</div><div class="mpill" onclick="sp('l',this)">🌟 Collab</div></div></div>
+    <div class="fg"><label class="fl">Tipo de Contenido</label><div class="pills" id="mpills"><div class="mpill" onclick="sp('e',this)">📚 Educar</div><div class="mpill" onclick="sp('n',this)">🎬 Entretener</div><div class="mpill" onclick="sp('c',this)">💰 Convertir</div><div class="mpill" onclick="sp('m',this)">🤝 Comunidad</div><div class="mpill" onclick="sp('f',this)">🎭 Faceless</div><div class="mpill" onclick="sp('l',this)">🌟 Collab</div></div></div>
     <div class="fg"><label class="fl">Día</label><select class="fs" id="mDay"></select></div>
     <div class="fg"><label class="fl">Notas</label><textarea class="ft" id="mNotes" placeholder="Hashtags, formato, mensaje clave..."></textarea></div>
-    <div class="mfoot"><button class="btn btn-o" onclick="closeModal()">Cancelar</button><button class="btn btn-g" onclick="savePost()">Agregar al Calendario ✓</button></div>
+    <div class="mfoot">
+      <button class="btn btn-del" id="mDel" onclick="deletePost()" style="display:none;margin-right:auto">🗑 Eliminar</button>
+      <button class="btn btn-o" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-g" id="mSave" onclick="savePost()">Agregar ✓</button>
+    </div>
   </div>
 </div>
 
@@ -860,9 +869,42 @@ setTimeout(()=>{document.getElementById('hero')?.querySelectorAll('[data-count]'
 });},350);
 
 /* ═══ DATA ═══ */
-const SS=new Date(2026,2,8);
-function dayLabel(d){const dt=new Date(SS);dt.setDate(dt.getDate()+d);return dt.toLocaleDateString('es-CO',{weekday:'short',month:'short',day:'numeric'})}
-function dayShort(d){const dt=new Date(SS);dt.setDate(dt.getDate()+d);return dt.toLocaleDateString('es-CO',{weekday:'short',day:'numeric'})}
+// ═══ DYNAMIC CALENDAR — always syncs to real date ═══
+// SS = today at midnight, recalculates every time the page loads
+// SS is always TODAY — recalculates on every access, never goes stale
+function getToday(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
+Object.defineProperty(window,'SS',{ get: getToday });
+
+// Auto re-render calendar at midnight so it rolls over without refresh
+(function scheduleMidnightRefresh(){
+  const now=new Date();
+  const msToMidnight = new Date(now.getFullYear(),now.getMonth(),now.getDate()+1) - now;
+  setTimeout(()=>{ renderCal(); scheduleMidnightRefresh(); }, msToMidnight);
+})();
+
+// Returns a fresh Date object offset by d days from today — never mutates SS
+function calDay(d){ return new Date(SS.getTime() + d * 86400000); }
+
+function dayLabel(d){
+  return calDay(d).toLocaleDateString('es-CO',{weekday:'short',month:'short',day:'numeric'});
+}
+function dayShort(d){
+  return calDay(d).toLocaleDateString('es-CO',{weekday:'short',day:'numeric'});
+}
+function calSubline(){
+  const start = calDay(0).toLocaleDateString('es-CO',{day:'numeric',month:'long'});
+  const end   = calDay(14).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+  return start + ' – ' + end;
+}
+// Returns offset (0-14) for a given Date object, or -1 if outside the sprint
+function dayOffset(date){
+  const d = new Date(date); d.setHours(0,0,0,0);
+  const diff = Math.round((d - SS) / 86400000);
+  return (diff >= 0 && diff <= 14) ? diff : -1;
+}
+// Today's offset is always 0; days in the past are < 0 (outside sprint shown as pd)
+function isToday(d){ return d === 0; }
+function isPast(d){ return calDay(d) < SS; } // should never be true since SS=today but kept for safety
 
 const PLATS=[
   {id:'tiktok',name:'TikTok',icon:'📱',c:'var(--green-ll)',freq:'3x/sem'},
@@ -1064,16 +1106,22 @@ document.querySelectorAll('#chsList .ch.rv').forEach(el=>io.observe(el));
 function renderCal(){
   const box=document.getElementById('calBox');
   if(!box)return;
+  const _sl=document.getElementById('calSubline');if(_sl)_sl.textContent=calSubline();
   let h=`<div class="cal-hrow"><div class="calhdr">Plataforma</div>`;
-  for(let d=0;d<15;d++)h+=`<div class="calhdr${d===0?' td':''}"><div style="font-size:10px">${dayShort(d)}</div></div>`;
+  for(let d=0;d<15;d++){
+    const cls = d===0 ? ' td' : '';
+    const hoy = d===0 ? '<div style="font-size:7px;letter-spacing:1.5px;color:var(--gold);margin-top:2px;font-weight:700">HOY</div>' : '';
+    h += `<div class="calhdr${cls}"><div style="font-size:10px">${dayShort(d)}</div>${hoy}</div>`;
+  }
   h+='</div>';
   PLATS.forEach(p=>{
     h+=`<div class="calrow"><div class="calplat"><div class="cpn" style="color:${p.c}">${p.icon} ${p.name}</div><div class="cpf">${p.freq}</div></div>`;
     for(let d=0;d<15;d++){
       const ps=posts.filter(x=>x.platform===p.id&&x.day===d);
-      let inner=ps.map(post=>`<span class="cpost c${post.type}${post.done?' done':''}" onclick="toggleP(${post.id})" title="${post.title}">${post.title.length>17?post.title.slice(0,17)+'…':post.title}</span>`).join('');
-      inner+=`<span class="cadd" onclick="openModalFor(${d},'${p.id}')">+ add</span>`;
-      h+=`<div class="calcell${d===0?' td':''}">${inner}</div>`;
+      let inner=ps.map(post=>`<span class="cpost c${post.type}${post.done?' done':''}" onclick="editPost(${post.id})" title="${post.title} — clic para editar/borrar">${post.title.length>17?post.title.slice(0,17)+'…':post.title}</span>`).join('');
+      inner+=`<span class="cadd" onclick="openModalFor(${d},'${p.id}')">+ agregar</span>`;
+      const ccls = d===0 ? ' td' : '';
+      h += `<div class="calcell${ccls}">${inner}</div>`;
     }
     h+='</div>';
   });
@@ -1086,7 +1134,7 @@ function toggleP(id){const p=posts.find(x=>x.id===id);if(p){p.done=!p.done;rende
 function updateCalStats(){
   const total=posts.length,done=posts.filter(p=>p.done).length;
   document.getElementById('calStats').innerHTML=`
-    <div class="cstat"><div class="csv">${total}</div><div class="csl">Posts Planned</div><div class="csn" style="color:var(--green-ll)">${done} completed ✓</div></div>
+    <div class="cstat"><div class="csv">${total}</div><div class="csl">Posts Planeados</div><div class="csn" style="color:var(--green-ll)">${done} completados ✓</div></div>
     <div class="cstat"><div class="csv">${posts.filter(p=>p.type==='edu').length}</div><div class="csl">Educate</div><div class="csn" style="color:#88d0f4">📚 Authority</div></div>
     <div class="cstat"><div class="csv">${posts.filter(p=>p.type==='ent').length}</div><div class="csl">Entertain</div><div class="csn" style="color:#c0a4f4">🎬 Viral</div></div>
     <div class="cstat"><div class="csv">${posts.filter(p=>p.type==='con').length}</div><div class="csl">Convert</div><div class="csn" style="color:var(--gold-l)">💰 Revenue</div></div>
@@ -1322,9 +1370,15 @@ document.getElementById('qGrid').innerHTML=QUARTERS.map(q=>`
   </div>`).join('');
 
 // MODAL
+let _editId = null; // null = new post, number = editing existing post
+
 function openModal(){
+  _editId = null;
+  document.getElementById('mtitle').textContent = 'Nuevo Post';
+  document.getElementById('mSave').textContent = 'Agregar ✓';
+  document.getElementById('mDel').style.display = 'none';
   const ds=document.getElementById('mDay');ds.innerHTML='';
-  for(let d=0;d<15;d++){const o=document.createElement('option');o.value=d;o.textContent=`Day ${d+1}: ${dayLabel(d)}`;ds.appendChild(o)}
+  for(let d=0;d<15;d++){const o=document.createElement('option');o.value=d;o.textContent = dayLabel(d);ds.appendChild(o)}
   document.getElementById('mTitle').value='';document.getElementById('mNotes').value='';
   selType='e';document.querySelectorAll('.mpill').forEach(p=>p.className='mpill');
   document.getElementById('mbg').classList.add('open');
@@ -1334,11 +1388,54 @@ function openModalFor(day,plat){openModal();document.getElementById('mDay').valu
 function closeModal(){document.getElementById('mbg').classList.remove('open')}
 function outModal(e){if(e.target===document.getElementById('mbg'))closeModal()}
 function sp(type,el){selType=type;document.querySelectorAll('.mpill').forEach(p=>p.className='mpill');el.classList.add('s'+type)}
+function editPost(id){
+  const p = posts.find(x=>x.id===id);
+  if(!p) return;
+  _editId = id;
+  openModal();
+  setTimeout(()=>{
+    document.getElementById('mtitle').textContent = 'Editar Post';
+    document.getElementById('mSave').textContent = 'Guardar Cambios ✓';
+    document.getElementById('mDel').style.display = 'block';
+    document.getElementById('mPlat').value = p.platform;
+    document.getElementById('mDay').value = p.day;
+    document.getElementById('mTitle').value = p.title;
+    document.getElementById('mNotes').value = p.notes||'';
+    // set pill
+    selType = p.type;
+    document.querySelectorAll('.mpill').forEach(x=>x.className='mpill');
+    const pill = document.querySelector(`.mpill[onclick*="'${p.type}'"]`);
+    if(pill) pill.classList.add('s'+p.type);
+  }, 50);
+}
+
+function deletePost(){
+  if(_editId === null) return;
+  if(!confirm('¿Eliminar este post del calendario?')) return;
+  posts = posts.filter(x=>x.id !== _editId);
+  closeModal();
+  renderCal();
+  savePosts();
+}
+
 function quickSched(title,type,plat){openModal();setTimeout(()=>{document.getElementById('mTitle').value=title;document.getElementById('mPlat').value=plat;selType=type;document.querySelectorAll('.mpill').forEach(p=>p.className='mpill');const pill=document.querySelector(`.mpill[onclick*="'${type}'"]`);if(pill)pill.classList.add('s'+type)},100)}
 function savePost(){
   const title=document.getElementById('mTitle').value.trim();
   if(!title){document.getElementById('mTitle').focus();return}
-  posts.push({id:nid++,platform:document.getElementById('mPlat').value,day:+document.getElementById('mDay').value,title,type:selType,done:false,notes:document.getElementById('mNotes').value});
+  if(_editId !== null){
+    // Edit existing
+    const p=posts.find(x=>x.id===_editId);
+    if(p){
+      p.platform=document.getElementById('mPlat').value;
+      p.day=+document.getElementById('mDay').value;
+      p.title=title;
+      p.type=selType;
+      p.notes=document.getElementById('mNotes').value;
+    }
+  } else {
+    // New post
+    posts.push({id:nid++,platform:document.getElementById('mPlat').value,day:+document.getElementById('mDay').value,title,type:selType,done:false,notes:document.getElementById('mNotes').value});
+  }
   closeModal();renderCal();savePosts();
 }
 
