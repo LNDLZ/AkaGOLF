@@ -138,10 +138,11 @@ section{position:relative;z-index:1;overflow:hidden}
 .cal-daterange{font-family:'JetBrains Mono';font-size:11px;color:var(--gold);letter-spacing:1px;padding:6px 14px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:8px}
 
 /* UNIFIED CALENDAR + GENERATOR */
-.cal-workspace{display:flex;flex-direction:column;gap:24px}
+.cal-workspace{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+@media(max-width:1000px){.cal-workspace{grid-template-columns:1fr}}
 
 /* Calendar grid */
-.cal-scroll{overflow-x:auto;overflow-y:visible;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(255,255,255,.06);-webkit-overflow-scrolling:touch}
+.cal-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--g3) transparent}
 .cal-grid{display:grid;grid-template-columns:90px repeat(15,minmax(130px,1fr));min-width:900px}
 .cal-header-plat{padding:10px 8px;font-size:9px;letter-spacing:2px;color:var(--ghost);text-transform:uppercase;border-right:1px solid rgba(255,255,255,.05)}
 .cal-col-hdr{padding:10px 6px;text-align:center;border-right:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07)}
@@ -197,8 +198,8 @@ section{position:relative;z-index:1;overflow:hidden}
 /* ═══════════════════════════════════════
    AI GENERATOR PANEL (inside calendar)
 ═══════════════════════════════════════ */
-.gen-panel{background:var(--g1);border:1px solid rgba(201,168,76,.15);border-radius:16px;padding:24px;opacity:1!important;visibility:visible!important;transform:none!important}
-.gen-panel-title{font-family:'Cormorant Garamond';font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px;display:inline}
+.gen-panel{background:var(--g1);border:1px solid rgba(201,168,76,.15);border-radius:16px;padding:24px;position:sticky;top:84px}
+.gen-panel-title{font-family:'Cormorant Garamond';font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px}
 .gen-panel-sub{font-size:10px;color:var(--ghost);margin-bottom:18px;letter-spacing:.5px}
 .gen-field{margin-bottom:12px}
 .gen-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:5px;display:block}
@@ -367,35 +368,8 @@ footer{padding:60px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 .kw-table th{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
 .kw-table td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.04)}
 .kw-table tr:hover td{background:rgba(255,255,255,.02)}
-
-.media-btns{display:flex;gap:6px;margin-top:8px}
-.mbtn-dl{flex:1;padding:6px 8px;background:rgba(114,212,138,.1);border:1px solid rgba(114,212,138,.25);border-radius:7px;color:#72d48a;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
-.mbtn-dl:hover{background:rgba(114,212,138,.22)}
-.mbtn-rm{padding:6px 10px;background:rgba(192,68,68,.1);border:1px solid rgba(192,68,68,.25);border-radius:7px;color:#f48888;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
-.mbtn-rm:hover{background:rgba(192,68,68,.22)}
-
-/* Post attachment thumbnails */
-.post-attach-row{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
-.post-thumb{width:28px;height:28px;object-fit:cover;border-radius:4px;cursor:zoom-in;border:1px solid rgba(255,255,255,.15);transition:transform .15s}
-.post-thumb:hover{transform:scale(1.1)}
-.post-link-chip{font-size:12px;padding:2px 4px;background:rgba(255,255,255,.08);border-radius:4px;text-decoration:none;display:inline-block}
-.post-file-chip{font-size:12px;padding:2px 4px;background:rgba(255,255,255,.08);border-radius:4px;display:inline-block}
-/* Media section */
-.media-preview-wrap{position:relative;cursor:zoom-in;overflow:hidden}
-.media-zoom-hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:9px;color:rgba(255,255,255,.7);background:rgba(0,0,0,.5);padding:3px;opacity:0;transition:opacity .2s}
-.media-preview-wrap:hover .media-zoom-hint{opacity:1}
-.media-file-icon{text-align:center;padding:32px;font-size:40px;background:rgba(255,255,255,.03)}
-.media-btns{display:flex;gap:6px;margin-top:8px}
-.mbtn-dl{flex:1;padding:7px 8px;background:rgba(114,212,138,.1);border:1px solid rgba(114,212,138,.25);border-radius:7px;color:#72d48a;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
-.mbtn-dl:hover{background:rgba(114,212,138,.22)}
-.mbtn-rm{padding:7px 10px;background:rgba(192,68,68,.1);border:1px solid rgba(192,68,68,.25);border-radius:7px;color:#f48888;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
-.mbtn-rm:hover{background:rgba(192,68,68,.22)}
-
-.cal-scroll::-webkit-scrollbar{height:6px}
-.cal-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:3px}
-.cal-scroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
-</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+#calScrollWrap::-webkit-scrollbar{height:5px}#calScrollWrap::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}.post-card{transition:filter .1s}.post-card:hover{filter:brightness(1.3)}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
 
@@ -411,7 +385,7 @@ footer{padding:60px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 <nav id="nav">
   <div class="nav-logo">
     <div class="nav-orb">⛳</div>
-    <div><div class="nav-wordmark">AKA Golf Balls</div><div class="nav-sub">Marketing OS</div></div>
+    <div><div class="nav-wordmark">AKA Golf Balls</div><div class="nav-sub">OS de Marketing</div></div>
   </div>
   <div class="nav-links" id="navLinks">
     <div class="nl on" data-s="hero" onclick="goTo('hero')">Visión</div>
@@ -421,8 +395,10 @@ footer{padding:60px 48px;text-align:center;border-top:1px solid rgba(255,255,255
     <div class="nl" data-s="analytics" onclick="goTo('analytics')">Analytics</div>
     <div class="nl" data-s="kpis" onclick="goTo('kpis')">KPIs</div>
     <div class="nl" data-s="archivos" onclick="goTo('archivos')">📁 Archivos</div>
+    <div class="nl" data-s="archivos" onclick="goTo('archivos')">📁 Archivos</div>
   </div>
   <div class="nav-tab-hint">Tab → nuevo post</div>
+  <div id="syncDot" style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);margin-left:8px;flex-shrink:0;transition:all .4s" title="Sync"></div>
 </nav>
 
 <!-- ══ HERO ══ -->
@@ -442,7 +418,7 @@ footer{padding:60px 48px;text-align:center;border-top:1px solid rgba(255,255,255
       <button class="btn btn-o" onclick="goTo('strategy')">⚡ Estrategia</button>
     </div>
     <div class="hero-kpis">
-      <div><span class="hkpi-v" data-count="312" data-pre="$" data-suf="M">$0</span><div class="hkpi-l">Mercado USA</div></div>
+      <div><span class="hkpi-v" data-count="312" data-pre="$" data-suf="M" data-pre="$">$0</span><div class="hkpi-l">Mercado USA</div></div>
       <div><span class="hkpi-v" data-count="36" data-suf="M">0</span><div class="hkpi-l">Golfistas Activos</div></div>
       <div><span class="hkpi-v" data-count="0" data-suf=" rivales en TikTok">—</span><div class="hkpi-l">Carril Libre</div></div>
       <div><span class="hkpi-v" data-count="70" data-suf="% ahorro">0</span><div class="hkpi-l">vs pelotas nuevas</div></div>
@@ -496,98 +472,30 @@ footer{padding:60px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<div class="divider"></div>
 
-<!-- ══ CALENDAR + AI GENERATOR ══ -->
+<div class="divider"></div>
 <section id="calendar">
   <div class="wrap">
-    <div class="rv d0" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:28px">
-      <div>
-        <div class="eyebrow">Sprint 15 Días</div>
-        <h2 class="headline">Calendario de <em>Contenido</em></h2>
-        <p class="subline"><span id="calSubline"></span></p>
-      </div>
+    <div class="rv d0" style="margin-bottom:28px"><div class="eyebrow">Sprint 15 Días</div><h2 class="headline">Calendario de <em>Contenido</em></h2><p class="subline"><span id="calSubline"></span></p></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <div id="calStats" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+      <div style="display:flex;gap:8px;flex-shrink:0"><button class="btn btn-o" onclick="downloadCalendar()" style="font-size:11px;padding:7px 14px">📸</button><button class="btn btn-o" onclick="downloadCalJSON()" style="font-size:11px;padding:7px 14px">💾</button></div>
     </div>
-
-    <!-- Stats bar -->
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px" class="rv d1">
-      <div class="cal-stats-bar" id="calStats" style="display:flex;gap:10px;flex-wrap:wrap;flex:1"></div>
-      <div style="display:flex;gap:8px;flex-shrink:0">
-        <button class="btn btn-o" onclick="downloadCalendar()" style="font-size:11px;padding:7px 14px">📸 Imagen</button>
-        <button class="btn btn-o" onclick="downloadCalJSON()" style="font-size:11px;padding:7px 14px">💾 JSON</button>
-      </div>
+    <div id="calScrollWrap" style="overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(255,255,255,.06);margin-bottom:24px">
+      <div id="calGrid" style="display:grid;grid-template-columns:90px repeat(15,minmax(140px,1fr));min-width:960px"></div>
     </div>
-
-    <!-- Legend -->
-    <div class="cal-legend rv d1">
-      <div class="leg-item"><div class="leg-dot" style="background:#88d0f4"></div>📚 Educar</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#c0a4f4"></div>🎬 Entretener</div>
-      <div class="leg-item"><div class="leg-dot" style="background:var(--gold-l)"></div>💰 Convertir</div>
-      <div class="leg-item"><div class="leg-dot" style="background:var(--green-ll)"></div>🤝 Comunidad</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#72dcc8"></div>🎭 Faceless</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#f4ac68"></div>🌟 Collab</div>
-      <div class="leg-item" style="margin-left:auto;font-size:9px;color:var(--ghost)">↔ Arrastra · ✏ Edita · ✓ Completa</div>
-    </div>
-
-    <!-- Workspace: Calendar + Generator side panel -->
-    <div class="cal-workspace" style="margin-top:20px">
-      <!-- Calendar grid -->
-      <div>
-        <div class="cal-scroll">
-          <div class="cal-grid" id="calGrid"></div>
-        </div>
+    <div style="background:var(--g1);border:1px solid rgba(201,168,76,.2);border-radius:16px;padding:24px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><span style="font-family:Cormorant Garamond,serif;font-size:20px;font-weight:700;color:var(--cream)">🤖 Generador AI</span><span style="font-size:10px;color:var(--ghost)">Genera ideas y arrástralas al calendario</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:120px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:5px">Tipo</label><select id="gType" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--cream);font-family:Outfit,sans-serif;font-size:12px;padding:8px 12px;outline:none"><option value="educate">📚 Educar</option><option value="entertain">🎬 Entretener</option><option value="convert">💰 Convertir</option><option value="community">🤝 Comunidad</option><option value="faceless">🎭 Faceless</option><option value="collab">🌟 Colaborador</option></select></div>
+        <div style="flex:1;min-width:120px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:5px">Plataforma</label><select id="gPlat" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--cream);font-family:Outfit,sans-serif;font-size:12px;padding:8px 12px;outline:none"><option value="tiktok">📱 TikTok</option><option value="instagram">📸 Instagram</option><option value="facebook">📘 Facebook</option></select></div>
+        <div style="flex:1;min-width:120px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:5px">Enfoque</label><select id="gTopic" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--cream);font-family:Outfit,sans-serif;font-size:12px;padding:8px 12px;outline:none"><option value="savings">💰 Ahorro vs nuevas</option><option value="quality">⭐ Calidad AAAA</option><option value="eco">🌍 Eco</option><option value="howto">🎓 Tutorial</option><option value="social">👥 Prueba social</option></select></div>
+        <div><button id="genBtn" onclick="runGen()" style="background:linear-gradient(135deg,var(--green),var(--green-l));border:none;border-radius:10px;color:#fff;font-family:Outfit,sans-serif;font-size:12px;font-weight:700;cursor:pointer;padding:10px 24px;transition:all .2s">⚡ Generar</button></div>
       </div>
-
-      <!-- AI Generator panel — horizontal bar below calendar -->
-      <div class="gen-panel" style="margin-top:0">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
-          <div style="font-family:'Cormorant Garamond';font-size:18px;font-weight:700;color:var(--cream);white-space:nowrap">🤖 Generador AI</div>
-          <div style="font-size:10px;color:var(--ghost)">Genera ideas y arrástralas al calendario</div>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-          <div style="flex:1;min-width:140px">
-            <label class="gen-label">Tipo</label>
-            <select class="gen-select" id="gType">
-              <option value="educate">📚 Educar</option>
-              <option value="entertain">🎬 Entretener</option>
-              <option value="convert">💰 Convertir</option>
-              <option value="community">🤝 Comunidad</option>
-              <option value="faceless">🎭 Faceless</option>
-              <option value="collab">🌟 Colaborador</option>
-            </select>
-          </div>
-          <div style="flex:1;min-width:130px">
-            <label class="gen-label">Plataforma</label>
-            <select class="gen-select" id="gPlat">
-              <option value="tiktok">📱 TikTok</option>
-              <option value="instagram">📸 Instagram</option>
-              <option value="facebook">📘 Facebook</option>
-            </select>
-          </div>
-          <div style="flex:1;min-width:150px">
-            <label class="gen-label">Enfoque</label>
-            <select class="gen-select" id="gTopic">
-              <option value="savings">💰 Ahorro vs nuevas</option>
-              <option value="quality">⭐ Calidad AAAA</option>
-              <option value="eco">🌍 Eco</option>
-              <option value="comparison">📊 vs Competidores</option>
-              <option value="howto">🎓 Tutorial</option>
-              <option value="social">👥 Prueba social</option>
-            </select>
-          </div>
-          <div style="flex:0 0 auto">
-            <button class="gen-btn" id="genBtn" onclick="runGen()" style="width:auto;padding:10px 24px;margin-top:0;white-space:nowrap">⚡ Generar Ideas</button>
-          </div>
-        </div>
-        <div id="genOut" style="margin-top:16px">
-          <div class="gen-empty">Selecciona tipo, plataforma y enfoque → clic en Generar Ideas</div>
-        </div>
-        <div id="genIdeas" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
-      </div>
+      <div id="genOut" style="margin-top:16px"><div style="text-align:center;padding:16px;font-size:12px;color:var(--ghost)">Selecciona opciones y clic en Generar</div></div>
     </div>
   </div>
 </section>
-
 <div class="divider"></div>
 
 <!-- ══ BUYER PERSONAS ══ -->
@@ -676,40 +584,14 @@ footer{padding:60px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   <div class="wrap">
     <div class="rv d0"><div class="eyebrow">Rendimiento</div><h2 class="headline">Panel de <em>KPIs</em></h2><p class="subline">Cada métrica. Cada objetivo. Auto-actualiza a medianoche.</p></div>
     <div class="kpi-grid rv d1" id="kpiGrid" style="margin-top:36px"></div>
-    <div class="rv d2" style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
-      <a href="https://www.facebook.com/profile.php?id=61558809255090" target="_blank" rel="noopener"
-         style="display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(24,119,242,.1);border:1px solid rgba(24,119,242,.25);border-radius:12px;text-decoration:none;color:#5b9cf6;font-size:13px;font-weight:600;transition:all .2s">
-        <span style="font-size:16px">📘</span>
-        <div><div>AKA Golf Balls</div><div style="font-size:10px;opacity:.6;font-weight:400">Facebook</div></div>
-      </a>
-      <a href="https://www.tiktok.com/@akagolfballz?lang=en" target="_blank" rel="noopener"
-         style="display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(114,212,138,.08);border:1px solid rgba(114,212,138,.25);border-radius:12px;text-decoration:none;color:#72d48a;font-size:13px;font-weight:600;transition:all .2s">
-        <span style="font-size:16px">📱</span>
-        <div><div>@akagolfballz</div><div style="font-size:10px;opacity:.6;font-weight:400">TikTok</div></div>
-      </a>
-    </div>
-    <div class="kpi-refresh-info rv d3">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a href="https://www.facebook.com/profile.php?id=61558809255090" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(24,119,242,.1);border:1px solid rgba(24,119,242,.25);border-radius:12px;text-decoration:none;color:#5b9cf6;font-size:13px;font-weight:600"><span>📘</span><div><div>AKA Golf Balls</div><div style="font-size:10px;opacity:.6">Facebook</div></div></a><a href="https://www.tiktok.com/@akagolfballz?lang=en" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(114,212,138,.08);border:1px solid rgba(114,212,138,.25);border-radius:12px;text-decoration:none;color:#72d48a;font-size:13px;font-weight:600"><span>📱</span><div><div>@akagolfballz</div><div style="font-size:10px;opacity:.6">TikTok</div></div></a></div>
+    <div class="kpi-refresh-info rv d2">
       <div class="update-chip" style="margin:0 auto;display:inline-flex"><div class="update-dot"></div>Auto-refresh cada noche a las 12:00 AM · <span id="nextRefresh"></span></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
 
-<!-- ══ ARCHIVOS ══ -->
-<section id="archivos">
-  <div class="wrap">
-    <div class="rv d0"><div class="eyebrow">Recursos del Cliente</div><h2 class="headline">Archivos &amp; <em>Media</em></h2><p class="subline">Sube imágenes y videos. Todo persiste en el dashboard.</p></div>
-    <div class="upload-zone rv d1" id="uploadZone" style="margin-top:44px">
-      <input type="file" id="fileInput" multiple accept="image/*,video/*" onchange="handleFiles(this.files)"/>
-      <div class="upload-icon">📁</div>
-      <div class="upload-title">Arrastra archivos aquí</div>
-      <div class="upload-sub">o haz clic para seleccionar · Imágenes &amp; Videos · Máx 50MB</div>
-    </div>
-    <div class="media-stats rv d2" id="mediaStats"></div>
-    <div class="media-grid" id="mediaGrid"></div>
-  </div>
-</section>
 
 <footer>
   <div style="position:relative;z-index:1">
@@ -723,49 +605,40 @@ footer{padding:60px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 </footer>
 
 <!-- MODAL — FULL EDIT WITH ATTACHMENTS -->
-<div id="mbg" onclick="outModal(event)">
-  <div class="modal">
-    <div id="mtitle" class="mtitle">Nuevo Post</div>
-    <div class="modal-hint">Tab=abrir · Enter=guardar · Esc=cerrar</div>
-    <div class="fg">
-      <label class="fl">Plataforma</label>
-      <select class="fs" id="mPlat">
-        <option value="tiktok">📱 TikTok</option>
-        <option value="instagram">📸 Instagram</option>
-        <option value="facebook">📘 Facebook</option>
-      </select>
+
+
+
+
+<div class="divider"></div>
+<section id="archivos">
+  <div class="wrap">
+    <div class="rv d0"><div class="eyebrow">Recursos del Cliente</div><h2 class="headline">Archivos &amp; <em>Media</em></h2><p class="subline">Sube imágenes y videos hasta 200MB.</p></div>
+    <div id="uploadZone" style="border:2px dashed rgba(201,168,76,.25);border-radius:20px;padding:48px 24px;text-align:center;transition:all .3s;background:rgba(201,168,76,.02);position:relative;margin-top:44px;cursor:pointer" class="rv d1">
+      <input type="file" id="fileInput" multiple accept="image/*,video/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%" onchange="handleFiles(this.files)">
+      <div style="font-size:48px;margin-bottom:12px">📁</div>
+      <div style="font-family:Cormorant Garamond,serif;font-size:28px;font-weight:700;color:var(--cream);margin-bottom:8px">Arrastra archivos aquí</div>
+      <div style="font-size:13px;color:var(--ghost)">o haz clic · Imágenes &amp; Videos · Máx 200MB</div>
     </div>
-    <div class="fg"><label class="fl">Día</label><select class="fs" id="mDay"></select></div>
-    <div class="fg"><label class="fl">Título / Hook</label><input class="fi" id="mTitle" placeholder="¿El hook que detiene el scroll?"/></div>
-    <div class="fg">
-      <label class="fl">Tipo</label>
-      <div class="pills" id="mpills">
-        <div class="mpill" data-t="e" onclick="sp('e',this)">📚 Educar</div>
-        <div class="mpill" data-t="n" onclick="sp('n',this)">🎬 Entretener</div>
-        <div class="mpill" data-t="c" onclick="sp('c',this)">💰 Convertir</div>
-        <div class="mpill" data-t="m" onclick="sp('m',this)">🤝 Comunidad</div>
-        <div class="mpill" data-t="f" onclick="sp('f',this)">🎭 Faceless</div>
-        <div class="mpill" data-t="l" onclick="sp('l',this)">🌟 Collab</div>
-      </div>
-    </div>
-    <!-- Attachment bar -->
-    <div class="fg">
-      <label class="fl">Adjuntos</label>
-      <div class="attach-bar">
-        <button class="attach-btn" onclick="toggleAttach('image')">🖼 Imagen</button>
-        <button class="attach-btn" onclick="toggleAttach('audio')">🎵 Audio</button>
-        <button class="attach-btn" onclick="toggleAttach('link')">🔗 Link</button>
-        <button class="attach-btn" onclick="toggleAttach('file')">📎 Archivo</button>
-      </div>
-      <div id="attachInputArea"></div>
-      <div id="attachPreview" class="attach-preview"></div>
-    </div>
-    <div class="fg"><label class="fl">Notas</label><textarea class="ft" id="mNotes" placeholder="Hashtags, formato, mensaje clave..."></textarea></div>
-    <div class="mfoot">
-      <button class="btn-del" id="mDel" onclick="deletePost()" style="display:none;margin-right:auto">🗑 Eliminar</button>
-      <button class="btn-done" id="mDone" onclick="toggleFromModal()" style="display:none">✓ Marcar Hecho</button>
-      <button class="btn btn-o" onclick="closeModal()">Cancelar</button>
-      <button class="btn btn-g" id="mSave" onclick="savePost()">Guardar ✓</button>
+    <div id="mediaStats" style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap" class="rv d2"></div>
+    <div id="mediaGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:16px"></div>
+  </div>
+</section>
+
+<div id="mbg" onclick="outModal(event)" style="position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(12px);z-index:800;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s">
+  <div style="background:var(--g1);border:1px solid rgba(201,168,76,.2);border-radius:22px;width:600px;max-width:95vw;padding:36px;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:transform .3s cubic-bezier(.16,1,.3,1)">
+    <div id="mtitle" style="font-family:Cormorant Garamond,serif;font-size:26px;font-weight:700;color:var(--cream);margin-bottom:4px">Nuevo Post</div>
+    <div style="font-size:10px;color:var(--ghost);margin-bottom:24px">Tab=abrir · Enter=guardar · Esc=cerrar</div>
+    <div style="margin-bottom:16px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:6px">Plataforma</label><select id="mPlat" class="fs"><option value="tiktok">📱 TikTok</option><option value="instagram">📸 Instagram</option><option value="facebook">📘 Facebook</option></select></div>
+    <div style="margin-bottom:16px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:6px">Día</label><select id="mDay" class="fs"></select></div>
+    <div style="margin-bottom:16px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:6px">Título / Hook</label><input id="mTitle" class="fi" placeholder="¿El hook que detiene el scroll?"></div>
+    <div style="margin-bottom:16px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:6px">Tipo</label><div style="display:flex;gap:6px;flex-wrap:wrap" id="mpills"><div class="mpill" data-t="e" onclick="sp('e',this)">📚 Educar</div><div class="mpill" data-t="n" onclick="sp('n',this)">🎬 Entretener</div><div class="mpill" data-t="c" onclick="sp('c',this)">💰 Convertir</div><div class="mpill" data-t="m" onclick="sp('m',this)">🤝 Comunidad</div><div class="mpill" data-t="f" onclick="sp('f',this)">🎭 Faceless</div><div class="mpill" data-t="l" onclick="sp('l',this)">🌟 Collab</div></div></div>
+    <div style="margin-bottom:16px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:6px">Adjuntos</label><div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:12px"><button class="attach-btn" onclick="toggleAttach('image')">🖼 Imagen</button><button class="attach-btn" onclick="toggleAttach('video')">🎬 Video</button><button class="attach-btn" onclick="toggleAttach('audio')">🎵 Audio</button><button class="attach-btn" onclick="toggleAttach('link')">🔗 Link</button><button class="attach-btn" onclick="toggleAttach('file')">📎 Archivo</button></div><div id="attachInputArea"></div><div id="attachPreview"></div></div>
+    <div style="margin-bottom:16px"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ghost);margin-bottom:6px">Notas</label><textarea id="mNotes" class="ft" placeholder="Hashtags, formato, mensaje clave..."></textarea></div>
+    <div style="display:flex;gap:10px;align-items:center;padding-top:20px;border-top:1px solid rgba(255,255,255,.06)">
+      <button id="mDel" onclick="deletePost()" style="display:none;margin-right:auto;background:rgba(192,68,68,.15);color:#f48888;border:1px solid rgba(192,68,68,.3);padding:8px 16px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">🗑 Eliminar</button>
+      <button id="mDone" onclick="toggleFromModal()" style="display:none;background:rgba(114,212,138,.1);color:var(--green-ll);border:1px solid rgba(114,212,138,.3);padding:8px 16px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">✓ Marcar Hecho</button>
+      <button onclick="closeModal()" class="btn btn-o">Cancelar</button>
+      <button id="mSave" onclick="savePost()" class="btn btn-g">Guardar ✓</button>
     </div>
   </div>
 </div>
@@ -776,39 +649,43 @@ footer{padding:60px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 
 
 
+/* === STATE (all vars declared first to avoid undefined errors) === */
+var posts = [], nid = 1, selType = 'e';
+var mediaFiles = [];
+var LSP = 'aka_v6';
+var _binId   = (function(){ try{ return localStorage.getItem('aka_bin')||''; }catch(e){ return ''; } })();
+var _binReady = false;
+var _lastTs  = 0;
+var _toasts  = {};
 
 
-/* =
-   CURSOR
-= */
+
+
+
+
+
+
+
+/* === CURSOR === */
 var cur=document.getElementById('cur'),ring=document.getElementById('ring');
-document.addEventListener('mousemove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
-document.addEventListener('mousemove',function(e){ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+document.addEventListener('mousemove',function(e){
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+});
 
-/* =
-   PARTICLES
-= */
-for(var _i=0;_i<8;_i++){var _p=document.createElement('div');_p.className='ptcl';var _s=Math.random()*26+8;_p.style.cssText='width:'+_s+'px;height:'+_s+'px;left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*16+12)+'s;animation-delay:'+(Math.random()*20)+'s';document.getElementById('particles').appendChild(_p);}
-
-/* =
-   SCROLL + NAV
-= */
-var SECS=['hero','strategy','calendar','personas','analytics','kpis','archivos'];
-var dotsEl=document.getElementById('dots');
-SECS.forEach(function(id,i){var d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.title=id;d.onclick=function(){goTo(id);};dotsEl.appendChild(d);});
-function goTo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
-var prog=document.getElementById('prog'),navEl=document.getElementById('nav'),btt=document.getElementById('btt');
-var _scrollRAF=false;
+/* === SCROLL + NAV === */
+var prog=document.getElementById('prog');
+var navEl=document.getElementById('nav');
+var btt=document.getElementById('btt');
+var _raf=false;
 window.addEventListener('scroll',function(){
-  if(_scrollRAF)return;
-  _scrollRAF=true;
+  if(_raf)return;_raf=true;
   requestAnimationFrame(function(){
-    _scrollRAF=false;
+    _raf=false;
     var s=window.scrollY,h=document.body.scrollHeight-window.innerHeight;
-    prog.style.width=(s/h*100)+'%';
-    navEl.classList.toggle('lit',s>60);
-    btt.style.opacity=s>400?1:0;
-    btt.style.pointerEvents=s>400?'all':'none';
+    if(prog)prog.style.width=(s/h*100)+'%';
+    if(navEl)navEl.classList.toggle('lit',s>60);
+    if(btt){btt.style.opacity=s>400?'1':'0';btt.style.pointerEvents=s>400?'all':'none';}
     var active='hero';
     SECS.forEach(function(id){
       var el=document.getElementById(id);
@@ -817,68 +694,129 @@ window.addEventListener('scroll',function(){
     document.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('on',SECS[i]===active);});
     document.querySelectorAll('.nl').forEach(function(n){n.classList.toggle('on',n.dataset.s===active);});
   });
-},{ passive:true });
+},{passive:true});
 
-/* =/* =
-   INTERSECTION OBSERVER
-= */
+/* === INTERSECTION OBSERVER (reveal animations) === */
 var io=new IntersectionObserver(function(entries){
   entries.forEach(function(e){
     if(e.isIntersecting){
       e.target.classList.add('in');
-      e.target.querySelectorAll('.pfill[data-w]').forEach(function(b){setTimeout(function(){b.style.width=b.dataset.w+'%';},300);});
-      e.target.querySelectorAll('.opp-fill[data-w]').forEach(function(b){setTimeout(function(){b.style.width=b.dataset.w+'%';},500);});
+      e.target.querySelectorAll('.pfill[data-w]').forEach(function(b){
+        setTimeout(function(){b.style.width=b.dataset.w+'%';},300);
+      });
+      e.target.querySelectorAll('.opp-fill[data-w]').forEach(function(b){
+        setTimeout(function(){b.style.width=b.dataset.w+'%';},500);
+      });
     }
   });
-},{threshold:.05,rootMargin:'0px 0px -20px 0px'});
+},{threshold:0.05});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
-/* Immediately reveal anything already in viewport */
+/* Reveal anything already visible */
 setTimeout(function(){
   document.querySelectorAll('.rv:not(.in)').forEach(function(el){
     var r=el.getBoundingClientRect();
     if(r.top<window.innerHeight+100)el.classList.add('in');
   });
-},80);
+},100);
 
-
-/* Hero counter animation */
+/* === HERO COUNTER === */
 setTimeout(function(){
-  document.getElementById('hero').querySelectorAll('[data-count]').forEach(function(el){
+  document.querySelectorAll('[data-count]').forEach(function(el){
     var t=+el.dataset.count,suf=el.dataset.suf||'',pre=el.dataset.pre||'';
     if(t===0){el.textContent='0'+suf;return;}
     var c=0;
-    var tm=setInterval(function(){c+=t/55;if(c>=t){el.textContent=pre+t+suf;clearInterval(tm);}else el.textContent=pre+Math.floor(c)+suf;},18);
+    var tm=setInterval(function(){
+      c+=t/55;
+      if(c>=t){el.textContent=pre+t+suf;clearInterval(tm);}
+      else el.textContent=pre+Math.floor(c)+suf;
+    },18);
   });
-},500);
+  },500);
 
-/* =
-   LIVE DATE SYSTEM
-= */
-function getToday(){var d=new Date();d.setHours(0,0,0,0);return d;}
-function calDay(n){return new Date(getToday().getTime()+n*86400000);}
-function dayLabel(n){return calDay(n).toLocaleDateString('es-CO',{weekday:'short',month:'short',day:'numeric'});}
-function dayShort(n){return calDay(n).toLocaleDateString('es-CO',{weekday:'short',day:'numeric'});}
-function calSubline(){
-  var s=calDay(0).toLocaleDateString('es-CO',{day:'numeric',month:'long'});
-  var e=calDay(14).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
-  return s+' – '+e;
-}
-/* Midnight auto-refresh */
-(function tick(){
-  var now=new Date();
-  var ms=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now;
-  var nr=document.getElementById('nextRefresh');
-  if(nr){var h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000);nr.textContent='próximo refresh en '+h+'h '+m+'m';}
-  setTimeout(function(){renderCal();renderKPIs();updateAnalyticsTimestamp();tick();},ms);
-})();
-function updateAnalyticsTimestamp(){
-  var lu=document.getElementById('lastUpdate');
-  if(lu)lu.textContent='Actualización: '+new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+/* === PARTICLES === */
+for(var _i=0;_i<8;_i++){
+  var _p=document.createElement('div');_p.className='ptcl';
+  var _s=Math.random()*26+8;
+  _p.style.cssText='width:'+_s+'px;height:'+_s+'px;left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*16+12)+'s;animation-delay:'+Math.random()*20+'s';
+  var _pc=document.getElementById('particles');
+  if(_pc)_pc.appendChild(_p);
 }
 
-/* =
-   DATA
-= */
+/* === BACK TO TOP === */
+window.addEventListener('scroll',function(){
+  var b=document.getElementById('btt');
+  if(b){b.style.opacity=window.scrollY>400?'1':'0';b.style.pointerEvents=window.scrollY>400?'all':'none';}
+},{passive:true});
+
+
+
+
+
+
+
+
+/* ── IndexedDB (no size limit for large files) ── */
+var IDB_DB=null;
+function openIDB(){
+  if(IDB_DB) return Promise.resolve(IDB_DB);
+  return new Promise(function(res,rej){
+    var req=indexedDB.open('aka_golf_db',1);
+    req.onupgradeneeded=function(e){e.target.result.createObjectStore('blobs');};
+    req.onsuccess=function(e){IDB_DB=e.target.result;res(IDB_DB);};
+    req.onerror=rej;
+  });
+}
+async function idbSave(key,val){
+  try{
+    var db=await openIDB();
+    return new Promise(function(res,rej){
+      var tx=db.transaction('blobs','readwrite');
+      tx.objectStore('blobs').put(val,key);
+      tx.oncomplete=res;tx.onerror=rej;
+    });
+  }catch(e){try{localStorage.setItem('idb_'+key,JSON.stringify(val));}catch(le){}}
+}
+async function idbLoad(key){
+  try{
+    var db=await openIDB();
+    return new Promise(function(res,rej){
+      var tx=db.transaction('blobs','readonly');
+      var req=tx.objectStore('blobs').get(key);
+      req.onsuccess=function(e){res(e.target.result);};req.onerror=rej;
+    });
+  }catch(e){
+    try{var s=localStorage.getItem('idb_'+key);return s?JSON.parse(s):null;}catch(le){return null;}
+  }
+}
+
+/* ── Toast notifications ── */
+
+function showToast(msg,id,dur){
+  var w=document.getElementById('toastWrap');
+  if(!w){
+    w=document.createElement('div');w.id='toastWrap';
+    w.style.cssText='position:fixed;bottom:88px;right:24px;z-index:9900;display:flex;flex-direction:column;gap:8px;pointer-events:none';
+    document.body.appendChild(w);
+  }
+  var t=document.createElement('div');
+  var tid='toast_'+(id||Date.now());t.id=tid;
+  t.style.cssText='background:#0e1a10;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 16px;font-size:12px;color:#f2ede2;font-family:Outfit,sans-serif;max-width:280px;transition:opacity .3s;box-shadow:0 8px 24px rgba(0,0,0,.5)';
+  t.textContent=msg;w.appendChild(t);
+  if(id)_toasts[id]=t;
+  if(dur>0)setTimeout(function(){rmToast(id,t);},dur);
+}
+function updateToast(id,msg,rmAfter){
+  var t=_toasts[id]||document.getElementById('toast_'+id);
+  if(t){t.textContent=msg;if(rmAfter)setTimeout(function(){rmToast(id,t);},rmAfter);}
+}
+function rmToast(id,t){
+  var el=t||_toasts[id];
+  if(el){el.style.opacity='0';setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},300);}
+  if(id)delete _toasts[id];
+}
+
+
+/* === DATA === */
 var PLATS=[
   {id:'tiktok',name:'TikTok',icon:'📱',c:'var(--green-ll)',freq:'3x/sem'},
   {id:'instagram',name:'Instagram',icon:'📸',c:'#c0a4f4',freq:'2x/sem'},
@@ -886,322 +824,478 @@ var PLATS=[
 ];
 
 var CHANNELS=[
-  {ico:'📱',bg:'rgba(114,212,138,.1)',c:'var(--green-ll)',badge:'🔥 Prioridad 1',name:'TikTok @aka_golfballs',desc:'Cero competidores activos. 3x/semana: ASMR clasificación + POV empaque + comparación precios. Código WELCOME10 en cada video.',kv:'0 rivales',kl:'Competidores TikTok'},
-  {ico:'🛒',bg:'rgba(212,136,42,.08)',c:'#f4ac68',badge:'⭐ Prioridad 2',name:'eBay — akagolfballs',desc:'97.9% feedback · 4,500+ ventas · Pro V1x AAAA 24u=$42.22 · Shag 200u=$49.99. Insertar tarjeta DTC con WELCOME10 en cada envío.',kv:'97.9%',kl:'Feedback positivo'},
-  {ico:'🌐',bg:'rgba(201,168,76,.08)',c:'var(--gold-l)',badge:'🌐 Prioridad 3',name:'akagolfballs4u.com',desc:'Migrar a Shopify. Popup email WELCOME10=15% off. Bundle builder. Envío gratis $64.99+. Importar reseñas de eBay.',kv:'$64.99+',kl:'Umbral envío gratis'},
-  {ico:'🏬',bg:'rgba(58,158,212,.08)',c:'#88d0f4',badge:'🏬 Prioridad 4',name:'Walmart Marketplace',desc:'Ya listado. Optimizar títulos SEO. Activar Sponsored Products. Ganar Buy Box en SKUs clave.',kv:'Top 3',kl:'Meta Walmart'},
+  {ico:'📱',bg:'rgba(114,212,138,.1)',c:'var(--green-ll)',badge:'🔥 Prioridad 1',name:'TikTok @akagolfballz',desc:'Cero competidores activos. 3x/semana: ASMR + POV empaque + comparación precios. Código WELCOME10 en cada video.',kv:'0 rivales',kl:'Competidores TikTok'},
+  {ico:'🛒',bg:'rgba(212,136,42,.08)',c:'#f4ac68',badge:'⭐ Prioridad 2',name:'eBay — akagolfballs',desc:'97.9% feedback · 4,500+ ventas · Pro V1x AAAA 24u=$42.22 · Shag 200u=$49.99. WELCOME10 en cada envío.',kv:'97.9%',kl:'Feedback positivo'},
+  {ico:'🌐',bg:'rgba(201,168,76,.08)',c:'var(--gold-l)',badge:'🌐 Prioridad 3',name:'akagolfballs4u.com',desc:'Migrar a Shopify. WELCOME10=15% off. Bundle builder. Envío gratis $64.99+.',kv:'$64.99+',kl:'Umbral envío gratis'},
+  {ico:'🏬',bg:'rgba(58,158,212,.08)',c:'#88d0f4',badge:'🏬 Prioridad 4',name:'Walmart Marketplace',desc:'Ya listado. Optimizar títulos SEO. Activar Sponsored Products. Ganar Buy Box.',kv:'Top 3',kl:'Meta Walmart'},
 ];
 
 var PERSONAS_DATA=[
   {e:'🏌️',n:'Golfista Presupuesto',tag:'Juega 2x/semana, no paga $5 por pelota',c:'rgba(45,122,62,.3)',bc:'rgba(114,212,138,.22)',tc:'var(--green-ll)',age:'35–50',income:'$65K–$90K',freq:'2x/semana',aov:'$52',rep:'Mensual',ch:'Google + eBay',pain:'Pierde 3+ pelotas por ronda. Las nuevas se sienten un desperdicio.',trig:'"Grado AAAA = mint. Misma Pro V1, 70% menos."'},
   {e:'🎓',n:'Principiante',tag:'Empezó hace 6 meses, quiere valor sin vergüenza',c:'rgba(42,120,180,.3)',bc:'rgba(58,158,212,.22)',tc:'#88d0f4',age:'22–38',income:'$45K–$70K',freq:'1–2x/mes',aov:'$28',rep:'Construyendo hábito',ch:'TikTok + Instagram',pain:'No quiere perder pelotas de $5 siendo principiante.',trig:'"Misma pelota que usan los pros. Tuya a $18/docena."'},
-  {e:'🏟️',n:'Coach Carlos',tag:'Instructor de golf. 200+ pelotas al mes.',c:'rgba(100,70,180,.3)',bc:'rgba(158,124,212,.22)',tc:'#c0a4f4',age:'30–55',income:'$50K–$80K',freq:'Diario (pro)',aov:'$220',rep:'Granel mensual',ch:'Google + Directo',pain:'Las pelotas shag desaparecen. Necesita granel, bajo costo y confiabilidad.',trig:'"Portal mayoreo. 500 shag. Entrega rápida."'},
-  {e:'🎁',n:'Compradora de Regalos',tag:'Compra regalos de golf cada temporada',c:'rgba(180,140,42,.3)',bc:'rgba(201,168,76,.22)',tc:'var(--gold-l)',age:'28–55',income:'Cualquier',freq:'No golfista',aov:'$65',rep:'Estacional',ch:'Instagram + Google',pain:'No sabe de golf. Necesita opciones curadas y regalables.',trig:'"El regalo perfecto. Pelotas premium. Empaque hermoso."'},
+  {e:'🏟️',n:'Coach Carlos',tag:'Instructor de golf. 200+ pelotas al mes.',c:'rgba(100,70,180,.3)',bc:'rgba(158,124,212,.22)',tc:'#c0a4f4',age:'30–55',income:'$50K–$80K',freq:'Diario (pro)',aov:'$220',rep:'Granel mensual',ch:'Google + Directo',pain:'Las pelotas shag desaparecen. Necesita granel y confiabilidad.',trig:'"Portal mayoreo. 500 shag. Entrega rápida."'},
+  {e:'🎁',n:'Compradora Regalos',tag:'Compra regalos de golf cada temporada',c:'rgba(180,140,42,.3)',bc:'rgba(201,168,76,.22)',tc:'var(--gold-l)',age:'28–55',income:'Cualquier',freq:'No golfista',aov:'$65',rep:'Estacional',ch:'Instagram + Google',pain:'No sabe de golf. Necesita opciones curadas y regalables.',trig:'"El regalo perfecto. Pelotas premium. Empaque hermoso."'},
   {e:'🏢',n:'Claire Corporativa',tag:'Planifica 3 torneos de golf al año',c:'rgba(30,150,130,.3)',bc:'rgba(42,184,158,.22)',tc:'#72dcc8',age:'30–50',income:'Presupuesto corp.',freq:'Organizadora eventos',aov:'$650',rep:'3x/año',ch:'LinkedIn + Google',pain:'Necesita granel o personalización con presupuesto y entrega rápida.',trig:'"Packs corporativos con tu logo. 200 pelotas. Factura."'},
 ];
 
 var KPI_DATA=[
-  {cat:'eBay — Datos Verificados',ico:'🛒',c:'var(--gold)',rows:[
+  {cat:'eBay — Datos Reales',ico:'🛒',c:'var(--gold)',rows:[
     {m:'Feedback positivo',n:'97.9%',g:'Mantener 98%+',s:'g'},
-    {m:'Artículos vendidos',n:'4,500+',g:'Escalar a 10,000+',s:'g'},
-    {m:'Seguidores tienda eBay',n:'411',g:'1,000+',s:'y'},
-    {m:'Pro V1x 24u AAAA',n:'$42.22',g:'Ancla de precio DTC',s:'g'},
-    {m:'Shag balls 200u',n:'$49.99',g:'Ancla de precio DTC',s:'g'},
-    {m:'Range balls (rango)',n:'$19.99–$62.99',g:'Todas categorías',s:'g'},
+    {m:'Artículos vendidos',n:'4,500+',g:'10,000+',s:'g'},
+    {m:'Seguidores tienda',n:'411',g:'1,000+',s:'y'},
+    {m:'Pro V1x 24u AAAA',n:'$42.22',g:'Ancla DTC',s:'g'},
+    {m:'Shag balls 200u',n:'$49.99',g:'Ancla DTC',s:'g'},
+    {m:'Range balls',n:'$19.99–$62.99',g:'Todas categorías',s:'g'},
   ]},
   {cat:'TikTok @akagolfballz',ico:'📱',c:'var(--green-ll)',rows:[
     {m:'Competidores activos',n:'0',g:'Dominar el nicho',s:'g'},
-    {m:'Seguidores actuales',n:'En crecimiento',g:'25,000 en 90 días',s:'y'},
-    {m:'Publicaciones/semana',n:'—',g:'3 videos/sem',s:'x'},
-    {m:'Meta vistas/mes',n:'—',g:'500,000+',s:'x'},
+    {m:'Seguidores',n:'En crecimiento',g:'25,000 en 90 días',s:'y'},
+    {m:'Videos/semana',n:'—',g:'3 videos/sem',s:'x'},
+    {m:'Vistas/mes',n:'—',g:'500,000+',s:'x'},
   ]},
   {cat:'Facebook',ico:'📘',c:'#5b9cf6',rows:[
     {m:'Perfil activo',n:'Sí',g:'3 posts/semana',s:'y'},
     {m:'Seguidores',n:'—',g:'5,000+',s:'x'},
-    {m:'Engagement',n:'—',g:'Medir semanalmente',s:'x'},
+    {m:'Engagement',n:'—',g:'Medir semanal',s:'x'},
   ]},
   {cat:'Instagram',ico:'📸',c:'#c0a4f4',rows:[
     {m:'Reels/semana',n:'0',g:'2 Reels/sem',s:'x'},
     {m:'Seguidores',n:'—',g:'10,000+',s:'x'},
-    {m:'Stories/semana',n:'—',g:'5 Stories/sem',s:'x'},
+    {m:'Stories/semana',n:'—',g:'5/sem',s:'x'},
   ]},
 ];
 
+var MARKET_SIGS=[['Mercado USA 2025','$312M','var(--green-ll)'],['CAGR 2025–2035','4.61%','var(--gold-l)'],['Ventas Online','↑ 18%','var(--green-ll)'],['Retail Golf Online','35%','#88d0f4'],['Golfistas 25–44 años','40%','#c0a4f4'],['Segmento Eco','Más rápido','#72dcc8'],['Golfistas Activos USA','36M','var(--gold-l)'],['Ventaja Precio AKA','Hasta 70%','var(--green-ll)']];
+
 var KEYWORDS=[
-  {kw:'used golf balls',vol:'ALTO',diff:'alta',opp:55,act:'Homepage + Google Ads'},
-  {kw:'shag golf balls',vol:'MED',diff:'baja',opp:90,act:'Dominar esta categoría'},
-  {kw:'used Pro V1 balls',vol:'ALTO',diff:'med',opp:65,act:'Página dedicada Pro V1'},
-  {kw:'recycled golf balls',vol:'MED',diff:'baja',opp:88,act:'Blog eco + badge'},
-  {kw:'cheap golf balls bulk',vol:'MED',diff:'baja',opp:85,act:'Landing page mayoreo'},
+  {kw:'used golf balls',vol:'ALTO',diff:'alta',opp:55,act:'Homepage + Ads'},
+  {kw:'shag golf balls',vol:'MED',diff:'baja',opp:90,act:'Dominar categoría'},
+  {kw:'used Pro V1 balls',vol:'ALTO',diff:'med',opp:65,act:'Página Pro V1'},
+  {kw:'recycled golf balls',vol:'MED',diff:'baja',opp:88,act:'Blog eco'},
+  {kw:'cheap golf balls bulk',vol:'MED',diff:'baja',opp:85,act:'Landing mayoreo'},
   {kw:'golf ball subscription',vol:'BAJO',diff:'baja',opp:95,act:'Página suscripción'},
-  {kw:'used Callaway balls',vol:'MED',diff:'med',opp:68,act:'Página categoría Callaway'},
-  {kw:'golf balls Walmart',vol:'ALTO',diff:'alta',opp:40,act:'SEO de listings Walmart'},
+  {kw:'used Callaway balls',vol:'MED',diff:'med',opp:68,act:'Página Callaway'},
+  {kw:'golf balls Walmart',vol:'ALTO',diff:'alta',opp:40,act:'SEO listings'},
 ];
 
-var GAPS=[
-  {gap:'Presencia TikTok activa',rivals:'LostGolfBalls, FoundGolfBalls, GolfBallPlanet',opportunity:'AKA entra primero y domina el carril',priority:'alta'},
-  {gap:'Narrativa Eco / Sostenibilidad',rivals:'Todos los competidores',opportunity:'Segmento de más rápido crecimiento — AKA lo tiene todo',priority:'alta'},
-  {gap:'Contenido Faceless escalable',rivals:'Todos los competidores',opportunity:'ASMR, POV, loops — cero competencia en este formato',priority:'alta'},
-  {gap:'Sección Shag balls dedicada',rivals:'GolfBallNut (parcial)',opportunity:'Dominar "shag golf balls" — keyword de oportunidad 90%',priority:'med'},
-  {gap:'UX Móvil en DTC',rivals:'FoundGolfBalls, LostGolfBalls',opportunity:'Shopify mobile-first supera UX anticuada de competidores',priority:'med'},
-  {gap:'Programa de Colaboradores',rivals:'Sin programa activo en nadie',opportunity:'Primer programa de afiliados de golf en TikTok — ventaja de primer movimiento',priority:'alta'},
+var COMP_ROWS=[
+  ['Presencia TikTok','✅ Activo 3x/sem','❌ Ninguno','❌ Ninguno','❌ Ninguno','❌ Ninguno'],
+  ['Eco / Sostenibilidad','✅ Historia central','❌ Ninguno','❌ Ninguno','❌ Ninguno','❌ Ninguno'],
+  ['Contenido Faceless','✅ Biblioteca completa','❌ No','❌ No','❌ No','❌ No'],
+  ['Colaboradores','✅ Con briefs listos','❌ Ninguno','❌ Ninguno','❌ Ninguno','❌ Ninguno'],
+  ['UX Móvil','✅ Shopify','⚠️ Anticuado','❌ Deficiente','⚠️ OK','⚠️ OK'],
+  ['Historia de Marca','✅ Premium eco','⚠️ Genérico','⚠️ Genérico','❌ Ninguno','⚠️ Económico'],
 ];
 
-/* =
-   localStorage
-= */
-var LSP='aka_v5';
-var posts=[];
-var nid=1;
-var selType='e';
-function savePosts(){try{localStorage.setItem(LSP,JSON.stringify(posts));}catch(e){}}
-function loadSP(){
-  try{
-    var s=localStorage.getItem(LSP);
-    if(s){var p=JSON.parse(s);if(Array.isArray(p)&&p.length){posts=p;nid=p.reduce(function(mx,x){return Math.max(mx,x.id);},0)+1;}}
-  }catch(e){}
+var COMP_CARDS=[
+  {n:'LostGolfBalls',s:'.com',r:'#1 en pelotas usadas online',t:'alta',c:'rgba(192,68,68,.14)',tc:'#f48888',w:['Cero TikTok','UX anticuado','Sin video','Sin historia eco'],o:['Dominar TikTok','Mejor UX','Contenido viral','Narrativa eco']},
+  {n:'FoundGolfBalls',s:'.com',r:'Top 2 competidor',t:'alta',c:'rgba(212,100,42,.12)',tc:'#f4ac68',w:['Sin TikTok','Precios altos','Shag débil','Móvil deficiente'],o:['Dominar shag','Precios agresivos','Mobile-first','Brecha video']},
+  {n:'GolfBallPlanet',s:'.com',r:'Top 3 competidor',t:'media',c:'rgba(42,120,180,.12)',tc:'#88d0f4',w:['Marca genérica','Sin influencers','Contenido aburrido','Sin eco'],o:['Historia de marca','Collabs','Ángulo eco','Credibilidad Walmart']},
+  {n:'GolfBallNut',s:'.com',r:'Líder en precio',t:'media',c:'rgba(42,122,62,.12)',tc:'var(--green-ll)',w:['Percepción económica','Contenido pobre','Sin premium','Baja confianza'],o:['Posicionamiento premium','Narrativa calidad','Sostenibilidad','Mayor AOV']},
+];
+
+var WEEK=[
+  {d:'LUN',r:'Estrategia',c:'rgba(114,212,138,.14)',tc:'var(--green-ll)',t:['Revisar analíticas semana pasada','Elegir top 3 tipos de contenido','Seleccionar 7 ideas','Asignar plataformas']},
+  {d:'MAR',r:'Creación',c:'rgba(58,158,212,.12)',tc:'#88d0f4',t:['Filmar lote 3–5 TikToks','Escribir copy email','Borrador post SEO','Escritura captions']},
+  {d:'MIÉ',r:'Faceless',c:'rgba(42,184,158,.12)',tc:'#72dcc8',t:['Video ASMR clasificación','Video POV empaque','Post texto comparación','Reel inspección pelotas']},
+  {d:'JUE',r:'Collab',c:'rgba(158,124,212,.12)',tc:'#c0a4f4',t:['Enviar briefs creadores','Responder consultas DM','Revisar contenido collab','Rastrear códigos afiliados']},
+  {d:'VIE',r:'Publicar',c:'rgba(201,168,76,.1)',tc:'var(--gold-l)',t:['Subir a Buffer/Later','Establecer horarios','Captions + hashtags','Actualizar listings']},
+  {d:'SÁB',r:'Engagement',c:'rgba(212,136,42,.1)',tc:'#f4ac68',t:['Responder comentarios TikTok','DM a nuevos seguidores','Repostear UGC','Engagement comunidad']},
+  {d:'DOM',r:'Optimizar',c:'rgba(192,68,68,.1)',tc:'#f48888',t:['Informe analíticas','Anotar top 3 ganadores','Planificar próxima semana','Actualizar tracker KPI']},
+];
+
+var QUARTERS=[
+  {q:'Q1',n:'Fundación',p:'Meses 1–3',c:'var(--sky)',g:['Lanzar tienda Shopify','500→2.5K visitantes/mes','TikTok 1K→5K seguidores','$2K→$8K DTC mensual','Lista email 0→800']},
+  {q:'Q2',n:'Amplificar',p:'Meses 4–6',c:'var(--green-ll)',g:['5K→15K TikTok','$8K→$18K DTC','Google Shopping activo','Programa afiliados','Primera serie collab']},
+  {q:'Q3',n:'Dominar',p:'Meses 7–9',c:'var(--gold-l)',g:['15K→25K TikTok','$18K→$25K DTC','Canal YouTube 1K subs','Top 3 Walmart','Podcasts']},
+  {q:'Q4',n:'Escalar',p:'Meses 10–12',c:'#f4ac68',g:['25K+ TikTok','$25K+ DTC mensual','Alianzas de marca','Black Friday','Lista email 3K+']},
+];
+
+var GEN_IDEAS={
+  educate:{savings:['¿Cuánto gastas de más en pelotas nuevas? El math honesto','La guía definitiva: AAAA vs AAA vs AA — cuál es para ti','Cómo rechazamos el 30% de cada lote — y por qué importa'],quality:['ASMR grading: inspeccionando 500 Pro V1 en una tarde','Nuestro sistema de 7 puntos para clasificar cada pelota','AAAA grade = mint. Así lo comprobamos.'],eco:['Cuántas pelotas terminan en lagos de golf cada año','El math eco: nueva vs reciclada','Tu Pro V1 tiene segunda vida'],howto:['Cómo elegir el grado correcto para tu juego','Guía completa: pelotas shag','Cuándo usar AAAA vs AA'],social:['100 reseñas reales — los datos','7 golfistas que cambiaron a AKA','Lo que dicen los coaches sobre las pelotas usadas premium']},
+  entertain:{savings:['Jugué 18 hoyos con pelotas de $1.50. El resultado te sorprenderá','$54 vs $18 — test ciego con 5 golfistas','Reto: solo pelotas AKA por 30 días'],quality:['Test ciego: ¿puede un pro diferenciar nueva de AAAA?','Pelota del lago → mint AAAA en 45 segundos','Clasificando 200 Pro V1 en tiempo récord'],eco:['Saqué 200 pelotas de un lago en un día','Loop infinito: 500 pelotas a la lavadora y vuelven mint','Encontré algo increíble entre las pelotas usadas...'],comparison:['AKA AAAA vs Titleist nueva — launch monitor honesto','5 marcas, 1 swing: ¿quién gana?','El showdown definitivo: usada vs nueva'],social:['Reacción real al abrir el pedido AKA','El influencer que nos desafió — nuestra respuesta','5 golfistas, 5 grados: ¿cuál prefirieron?']},
+  convert:{savings:['Flash sale: Pro V1x AAAA 24u — $42.22 hoy solamente','Código WELCOME10 — 10% off tu primer pedido','Calcula tu ahorro real por temporada'],quality:['AAAA grade o te devolvemos el dinero','Cada pelota inspeccionada. 97.9% en eBay.','Rechazamos 3,000 pelotas la semana pasada.'],social:['1 de cada 3 clientes reordena en 30 días','4,500+ ventas. El 97.9% volvería a comprar.','\"Pensé que era un engaño. Luego abrí la caja.\"']},
+  community:{social:['¿Cuánto ahorras tú por temporada?','Tag a buddy que necesita dejar de tirar dinero','Reto #AKAGolf: tu mejor golpe con nuestras pelotas'],savings:['Poll: ¿seguirías usando pelotas nuevas si el performance es igual?','Community board: total ahorrado por golfistas AKA','¿Cuál es tu grado favorito?']},
+  faceless:{savings:['Pro V1 nueva $54 → AKA AAAA $18. La misma. ✓ (texto overlay)','Calculadora de ahorro: $270 menos por temporada','Price reveal: precio tachado, precio AKA. Loop 3 segundos.'],quality:['ASMR overhead: manos clasificando Pro V1 por grado','Close-up macro: la superficie de una AAAA bajo lupa','Split screen: bola lodosa del lago → mint blanca AAAA'],eco:['Animación contador: X pelotas recicladas hoy','Timelapse: 1,000 pelotas → limpias → clasificadas → empacadas','Loop satisfactorio: lavadora industrial de pelotas']},
+  collab:{savings:['Solo usé AKA por 30 días. Mi hándicap cambió.','Savings challenge: 18 hoyos con presupuesto de $1.50/pelota','Mi caddie dijo que estaba loco. Mira qué pasó.'],quality:['Coach PGA evalúa el sistema de grados AAAA de AKA','Launch monitor: AKA AAAA vs Titleist nueva. TrackMan no miente.','Le di estas al mejor golfista de mi club. Su reacción...'],social:['Torneo de equipo: todos con AKA. Recap honesto.','Club challenge: 10 golfistas, test ciego','30-day series: solo pelotas AKA — 5 videos, 1 brief']},
+};
+
+/* === SYNC ENGINE === */
+
+
+
+
+
+/* Make a stable bin ID from the hostname so all visitors share it */
+function getBinSeed(){
+  try{ return location.hostname.replace(/[^a-z0-9]/gi,'').slice(0,20) || 'akagolf'; }
+  catch(e){ return 'akagolf'; }
 }
 
-/* =
-   RENDER CHANNELS
-= */
-document.getElementById('chsList').innerHTML=CHANNELS.map(function(c){
-  return '<div class="ch rv"><div class="ch-ico" style="background:'+c.bg+'">'+c.ico+'<\/div><div class="ch-info"><div class="ch-badge" style="color:'+c.c+'">'+c.badge+'<\/div><div class="ch-name">'+c.name+'<\/div><div class="ch-desc">'+c.desc+'<\/div><\/div><div class="ch-kpi"><div class="ch-kpiv" style="color:'+c.c+'">'+c.kv+'<\/div><div class="ch-kpil">'+c.kl+'<\/div><\/div><\/div>';
-}).join('');
-document.querySelectorAll('#chsList .ch.rv').forEach(function(el){io.observe(el);});
+/* npoint.io REST calls */
+async function npFetch(path, method, body){
+  try{
+    var opts={method:method||'GET',headers:{'Content-Type':'application/json'}};
+    if(body)opts.body=JSON.stringify(body);
+    var r=await fetch('https://api.npoint.io'+path,opts);
+    if(!r||!r.ok)return null;
+    return await r.json();
+  }catch(e){return null;}
+}
 
-/* =
-   RENDER PERSONAS
-= */
-document.getElementById('personaScroll').innerHTML=PERSONAS_DATA.map(function(p){
-  return '<div class="pc rv" style="background:'+p.c+';border:1px solid '+p.bc+'">'+
-    '<div class="pc-emoji">'+p.e+'<\/div>'+
-    '<div class="pc-name" style="color:'+p.tc+'">'+p.n+'<\/div>'+
-    '<div class="pc-tag">'+p.tag+'<\/div>'+
-    '<div class="pc-stat"><span class="pc-stat-l">Edad<\/span><span class="pc-stat-v">'+p.age+'<\/span><\/div>'+
-    '<div class="pc-stat"><span class="pc-stat-l">Canal<\/span><span class="pc-stat-v">'+p.ch+'<\/span><\/div>'+
-    '<div class="pc-stat"><span class="pc-stat-l">AOV<\/span><span class="pc-stat-v">'+p.aov+'<\/span><\/div>'+
-    '<div class="pc-pain">⚠️ '+p.pain+'<\/div>'+
-    '<div class="pc-trig">💡 '+p.trig+'<\/div>'+
-  '<\/div>';
-}).join('');
-document.querySelectorAll('#personaScroll .pc.rv').forEach(function(el){io.observe(el);});
-document.getElementById('pdots').innerHTML=PERSONAS_DATA.map(function(_,i){
-  return '<div class="sdot'+(i===0?' on':'')+'"><\/div>';
-}).join('');
+async function ensureBin(){
+  if(_binReady) return;
+  /* Try stored bin first */
+  if(_binId){
+    var d = await npFetch('/' + _binId);
+    if(d !== null){ _binReady = true; return; }
+  }
+  /* Create new bin */
+  var d = await npFetch('', 'POST', {posts:[], nid:1, media:[], ts:0, seed: getBinSeed()});
+  if(d && d.id){
+    _binId = String(d.id);
+    localStorage.setItem('aka_bin', _binId);
+    _binReady = true;
+    /* Show the bin ID so user can share it by updating the HTML if needed */
+    console.log('AKA Golf sync bin:', _binId);
+    /* Try to update the page URL for bookmarking */
+    try{ history.replaceState(null,'',location.pathname+'?sync='+_binId+location.hash); }catch(e){}
+  }
+}
+
+/* Read bin ID from URL if visiting shared link */
+(function(){
+  try{
+    var p = new URLSearchParams(location.search);
+    var id = p.get('sync');
+    if(id && id !== _binId){ _binId = id; localStorage.setItem('aka_bin', id); }
+  }catch(e){}
+})();
+
+async function savePosts(){
+  await idbSave('posts', posts);
+  await ensureBin();
+  if(!_binId) return;
+  await npFetch('/'+_binId, 'POST', {
+    posts: posts, nid: nid,
+    media: mediaFiles.map(function(f){ return {id:f.id,name:f.name,type:f.type,size:f.size,added:f.added}; }),
+    ts: Date.now()
+  });
+  blink();
+}
+
+async function loadSP(){
+  var s = await idbLoad('posts');
+  if(s && Array.isArray(s) && s.length){ posts=s; nid=s.reduce(function(a,x){return Math.max(a,x.id);},0)+1; }
+  await ensureBin();
+  if(!_binId) return;
+  var d = await npFetch('/'+_binId);
+  if(d && Array.isArray(d.posts)){
+    posts = d.posts;
+    nid   = d.nid || posts.reduce(function(a,x){return Math.max(a,x.id);},0)+1;
+    _lastTs = d.ts || 0;
+    await idbSave('posts', posts);
+  }
+}
+
+async function saveMedia(){
+  await idbSave('media', mediaFiles);
+  await ensureBin();
+  if(!_binId) return;
+  await npFetch('/'+_binId, 'POST', {
+    posts: posts, nid: nid,
+    media: mediaFiles.map(function(f){ return {id:f.id,name:f.name,type:f.type,size:f.size,added:f.added}; }),
+    ts: Date.now()
+  });
+  blink();
+}
+
+async function loadMedia(){
+  var s = await idbLoad('media');
+  if(s && Array.isArray(s)) mediaFiles = s;
+  await ensureBin();
+  if(!_binId) return;
+  var d = await npFetch('/'+_binId);
+  if(d && Array.isArray(d.media)){
+    var lm={};
+    mediaFiles.forEach(function(f){ if(f.data) lm[f.id]=f; });
+    mediaFiles = d.media.map(function(x){ return lm[x.id] ? Object.assign({},x,{data:lm[x.id].data}) : x; });
+    await idbSave('media', mediaFiles);
+  }
+}
+
+function startSync(){
+  blink();
+  setInterval(async function(){
+    if(!_binId) return;
+    var d = await npFetch('/'+_binId);
+    if(!d) return;
+    var ts = d.ts || 0;
+    if(ts && ts !== _lastTs){
+      _lastTs = ts;
+      if(Array.isArray(d.posts)){
+        posts = d.posts;
+        nid   = d.nid || posts.reduce(function(a,x){return Math.max(a,x.id);},0)+1;
+        await idbSave('posts',posts);
+        renderCal();
+      }
+      if(Array.isArray(d.media)){
+        var lm={};
+        mediaFiles.forEach(function(f){ if(f.data) lm[f.id]=f; });
+        mediaFiles = d.media.map(function(x){ return lm[x.id] ? Object.assign({},x,{data:lm[x.id].data}) : x; });
+        await idbSave('media',mediaFiles);
+        renderMedia();
+      }
+      blink();
+    }
+  }, 20000);
+}
+
+function blink(){
+  var d = document.getElementById('syncDot');
+  if(!d) return;
+  d.style.background = 'var(--green-ll)';
+  d.style.boxShadow  = '0 0 8px var(--green-ll)';
+  setTimeout(function(){
+    d.style.background = _binReady ? 'rgba(114,212,138,.4)' : 'rgba(255,255,255,.2)';
+    d.style.boxShadow  = '';
+  }, 2000);
+}
+
+/* INIT */
+(async function(){
+  try{
+    renderCal(); renderMedia();
+    await loadSP(); await loadMedia();
+    renderCal(); renderMedia();
+    startSync();
+  }catch(e){console.warn('AKA init error:',e);renderCal();renderMedia();}
+})();
+
+/* === SECS + DOTS === */
+var SECS=['hero','strategy','calendar','personas','market','kpis','archivos'];
+var dotsEl=document.getElementById('dots');
+SECS.forEach(function(id,i){var d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.title=id;d.onclick=()=>goTo(id);dotsEl.appendChild(d);});
+function goTo(id){var _el=document.getElementById(id);if(_el)_el.scrollIntoView({behavior:'smooth'});}
+
+/* === LIVE DATE === */
+function getToday(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function calDay(n){return new Date(getToday().getTime()+n*86400000);}
+function dayLabel(n){return calDay(n).toLocaleDateString('es-CO',{weekday:'short',month:'short',day:'numeric'});}
+function dayShort(n){return calDay(n).toLocaleDateString('es-CO',{weekday:'short',day:'numeric'});}
+function calSubline(){
+  const s=calDay(0).toLocaleDateString('es-CO',{day:'numeric',month:'long'});
+  const e=calDay(14).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+  return s+' – '+e;
+}
+(function tick(){
+  const now=new Date();
+  const ms=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now;
+  setTimeout(function(){renderCal();tick();},ms);
+})();
+
+/* === LOCALSTORAGE === */
+
+
+function savePosts(){try{localStorage.setItem(LSP,JSON.stringify(posts));}catch(e){}}
+function loadSP(){try{const s=localStorage.getItem(LSP);if(s){const p=JSON.parse(s);if(Array.isArray(p)&&p.length){posts=p;nid=p.reduce((mx,x)=>Math.max(mx,x.id),0)+1;}}}catch(e){}}
+
+/* === RENDER === */
+document.getElementById('chsList').innerHTML=CHANNELS.map(c=>
+  `<div class="ch rv"><div class="ch-ico" style="background:${c.bg}">${c.ico}<\/div><div class="ch-info"><div class="ch-badge" style="color:${c.c}">${c.badge}<\/div><div class="ch-name">${c.name}<\/div><div class="ch-desc">${c.desc}<\/div><\/div><div class="ch-kpi"><div class="ch-kpiv" style="color:${c.c}">${c.kv}<\/div><div class="ch-kpil">${c.kl}<\/div><\/div><\/div>`
+).join('');
+document.querySelectorAll('#chsList .ch.rv').forEach(el=>io.observe(el));
+
+document.getElementById('personaScroll').innerHTML=PERSONAS_DATA.map(p=>
+  `<div class="pc rv" style="background:${p.c};border:1px solid ${p.bc}"><div class="pc-emoji">${p.e}<\/div><div class="pc-name" style="color:${p.tc}">${p.n}<\/div><div class="pc-tag">${p.tag}<\/div><div class="pc-stat"><span class="pc-stat-l">Edad<\/span><span class="pc-stat-v">${p.age}<\/span><\/div><div class="pc-stat"><span class="pc-stat-l">Canal<\/span><span class="pc-stat-v">${p.ch}<\/span><\/div><div class="pc-stat"><span class="pc-stat-l">AOV<\/span><span class="pc-stat-v">${p.aov}<\/span><\/div><div class="pc-pain">⚠️ ${p.pain}<\/div><div class="pc-trig">💡 ${p.trig}<\/div><\/div>`
+).join('');
+document.querySelectorAll('#personaScroll .pc.rv').forEach(el=>io.observe(el));
+document.getElementById('pdots').innerHTML=PERSONAS_DATA.map((_,i)=>`<div class="sdot${i===0?' on':''}"><\/div>`).join('');
 var ps=document.getElementById('personaScroll');
-ps.addEventListener('scroll',function(){
-  var idx=Math.round(ps.scrollLeft/(ps.scrollWidth/PERSONAS_DATA.length));
-  document.querySelectorAll('.sdot').forEach(function(d,i){d.classList.toggle('on',i===idx);});
-});
+ps.addEventListener('scroll',()=>{const idx=Math.round(ps.scrollLeft/(ps.scrollWidth/PERSONAS_DATA.length));document.querySelectorAll('.sdot').forEach((d,i)=>d.classList.toggle('on',i===idx));});
 
-/* =
-   RENDER ANALYTICS
-= */
-document.getElementById('kwBody').innerHTML=KEYWORDS.map(function(k){
-  var oppColor=k.opp>=80?'opp-high':k.opp>=60?'opp-med':'opp-low';
-  return '<tr><td style="font-weight:600;color:var(--cream)">'+k.kw+'<\/td><td><span class="tag '+(k.vol==='ALTO'?'tg':k.vol==='MED'?'tgold':'tb')+'">'+k.vol+'<\/span><\/td><td style="color:var(--ghost)">'+k.diff+'<\/td><td><span class="opp-badge '+oppColor+'">'+k.opp+'%<\/span><\/td><td style="font-size:11px;color:var(--ghost)">'+k.act+'<\/td><\/tr>';
-}).join('');
+/* Market */
+var cellClass=v=>v.startsWith('✅')?'vwin':v.startsWith('❌')?'vlose':v.startsWith('⚠️')?'vwarn':'';
+(function(){var _e=document.getElementById('vsTable');if(_e){var _e_vsTable=document.getElementById('vsTable');if(_e_vsTable)_e_vsTable.innerHTML=`<thead><tr><th style="text-align:left">Feature<\/th><th class="aka">⭐ AKA Golf<\/th><th>LostGolfBalls<\/th><th>FoundGolfBalls<\/th><th>GolfBallPlanet<\/th><th>GolfBallNut<\/th><\/tr><\/thead><tbody>${COMP_ROWS.map(([f,...vs])=>`<tr><td style="text-align:left;font-weight:500;color:var(--cream)">${f}<\/td><td class="vwin">${vs[0]}<\/td>${vs.slice(1).map(v=>`<td class="${cellClass(v)}">${v}<\/td>`).join('')}<\/tr>`).join('')}<\/tbody>`;}})();
+(function(){var _e=document.getElementById('compCards');if(_e){var _e_compCards=document.getElementById('compCards');if(_e_compCards)_e_compCards.innerHTML=COMP_CARDS.map(c=>`<div class="ccomp th-${c.t}" style="background:${c.c};border:1px solid ${c.tc}20"><div style="font-family:Cormorant Garamond,serif;font-size:18px;font-weight:700;color:${c.tc}">${c.n}<span style="font-size:11px;font-weight:400;color:var(--ghost)">${c.s}<\/span><\/div><div style="font-size:11px;color:var(--ghost);margin-bottom:8px">${c.r}<\/div><div style="font-size:9px;font-weight:700;letter-spacing:2px;color:#f48888;margin-bottom:4px">⚠️ DEBILIDADES<\/div>${c.w.map(w=>`<span class="wt">✗ ${w}<\/span>`).join('')}<div style="font-size:9px;font-weight:700;letter-spacing:2px;color:var(--green-ll);margin:8px 0 4px">🎯 ATAQUE AKA<\/div>${c.o.map(o=>`<span class="ot">✓ ${o}<\/span>`).join('')}<\/div>`).join('');}})();
+(function(){var _e=document.getElementById('msigs');if(_e){var _e_msigs=document.getElementById('msigs');if(_e_msigs)_e_msigs.innerHTML=`<div style="font-size:10px;font-weight:700;letter-spacing:3px;color:var(--ghost);text-transform:uppercase;margin-bottom:16px">Señales del Mercado<\/div>`+MARKET_SIGS.map(([l,v,c])=>`<div class="msig"><div class="msig-l">${l}<\/div><div class="msig-v" style="color:${c}">${v}<\/div><\/div>`).join('');}})();
+document.getElementById('kwBody').innerHTML=KEYWORDS.map(k=>`<tr><td style="font-weight:600;color:var(--cream)">${k.kw}<\/td><td><span class="tag ${k.vol==='ALTO'?'tg':k.vol==='MED'?'tgold':'tb'}">${k.vol}<\/span><\/td><td style="color:var(--ghost)">${k.diff}<\/td><td style="color:${k.opp>=80?'var(--green-ll)':k.opp>=60?'var(--gold-l)':'var(--ghost)'}">${k.opp}%<\/td><td style="font-size:11px;color:var(--ghost)">${k.act}<\/td><\/tr>`).join('');
 
-document.getElementById('gapBody').innerHTML=GAPS.map(function(g){
-  var pc=g.priority==='alta'?'opp-high':g.priority==='med'?'opp-med':'opp-low';
-  return '<tr><td style="font-weight:600;color:var(--cream)">'+g.gap+'<\/td><td style="font-size:11px;color:var(--ghost)">'+g.rivals+'<\/td><td style="font-size:11px;color:var(--green-ll)">'+g.opportunity+'<\/td><td><span class="opp-badge '+pc+'">'+g.priority.toUpperCase()+'<\/span><\/td><\/tr>';
-}).join('');
-
-updateAnalyticsTimestamp();
-
-/* =
-   RENDER KPIs
-= */
+/* KPIs */
 function renderKPIs(){
-  var dc={g:'background:var(--green-ll)',y:'background:var(--gold)',x:'background:rgba(255,255,255,.2)'};
-  document.getElementById('kpiGrid').innerHTML=KPI_DATA.map(function(k){
-    return '<div class="kpi-cat">'+
-      '<div class="kpi-cat-hdr"><span class="kpi-cat-icon">'+k.ico+'<\/span><span class="kpi-cat-name" style="color:'+k.c+'">'+k.cat+'<\/span><\/div>'+
-      k.rows.map(function(r){
-        return '<div class="kpi-row"><span class="kpi-metric">'+r.m+'<\/span><span class="kpi-now">'+r.n+'<\/span><span class="kpi-goal" title="Meta">→ '+r.g+'<\/span><\/div>';
-      }).join('')+
-    '<\/div>';
-  }).join('');
+  const dc={g:'background:var(--green-ll)',y:'background:var(--gold)',x:'background:rgba(255,255,255,.2)'};
+  document.getElementById('kpiGrid').innerHTML=KPI_DATA.map(k=>`<div class="kpi-cat"><div class="kpi-cat-hdr"><span class="kpi-cat-icon">${k.ico}<\/span><span class="kpi-cat-name" style="color:${k.c}">${k.cat}<\/span><\/div>${k.rows.map(r=>`<div class="kpi-row"><span class="kpi-metric">${r.m}<\/span><span class="kpi-now">${r.n}<\/span><span class="kpi-goal">→ ${r.g}<\/span><\/div>`).join('')}<\/div>`).join('');
 }
 renderKPIs();
 
-/* =
-   CALENDAR V5
-= */
+/* Workflow */
+(function(){var _e=document.getElementById('weekGrid');if(_e){var _e_weekGrid=document.getElementById('weekGrid');if(_e_weekGrid)_e_weekGrid.innerHTML=WEEK.map(d=>`<div class="wday rv" style="background:${d.c}"><div style="font-family:Cormorant Garamond,serif;font-size:22px;font-weight:700;color:${d.tc}">${d.d}<\/div><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${d.tc};opacity:.7;margin-bottom:10px">${d.r}<\/div>${d.t.map(t=>`<div style="font-size:11px;color:var(--mist);padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">${t}<\/div>`).join('')}<\/div>`).join('');}})();
+(function(){var _e=document.getElementById('qGrid');if(_e){var _e_qGrid=document.getElementById('qGrid');if(_e_qGrid)_e_qGrid.innerHTML=QUARTERS.map(q=>`<div class="qblock rv" style="border:1px solid ${q.c}22"><div style="font-family:Cormorant Garamond,serif;font-size:28px;font-weight:700;color:${q.c}">${q.q}<\/div><div style="font-size:14px;font-weight:700;color:var(--cream);margin-bottom:2px">${q.n}<\/div><div style="font-size:10px;color:var(--ghost);margin-bottom:12px">${q.p}<\/div>${q.g.map(g=>`<div style="font-size:11px;color:var(--mist);padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">→ ${g}<\/div>`).join('')}<\/div>`).join('');}})();
+
+/* === CALENDAR === */
 function renderCal(){
-  var sl=document.getElementById('calSubline');
+  const sl=document.getElementById('calSubline');
   if(sl)sl.textContent=calSubline();
-  var grid=document.getElementById('calGrid');
+  const grid=document.getElementById('calGrid');
   if(!grid)return;
-
-  /* Header row */
-  var h='<div class="cal-header-plat">Plataforma<\/div>';
-  for(var d=0;d<15;d++){
-    var dt=calDay(d);
-    var isT=d===0;
-    var dn=dt.toLocaleDateString('es-CO',{weekday:'short'}).toUpperCase().slice(0,3);
-    var dd=dt.getDate();
-    h+='<div class="cal-col-hdr'+(isT?' today':'')+'">'+
-      '<div class="day-name">'+dn+'<\/div>'+
-      '<div class="day-num">'+dd+'<\/div>'+
-      (isT?'<div class="hoy-badge">HOY<\/div>':'')+
-    '<\/div>';
+  const typeColors={e:{bg:'rgba(58,158,212,.2)',border:'rgba(58,158,212,.3)',text:'#88d0f4'},n:{bg:'rgba(158,124,212,.2)',border:'rgba(158,124,212,.3)',text:'#c0a4f4'},c:{bg:'rgba(201,168,76,.2)',border:'rgba(201,168,76,.3)',text:'var(--gold-l)'},m:{bg:'rgba(114,212,138,.2)',border:'rgba(114,212,138,.3)',text:'var(--green-ll)'},f:{bg:'rgba(42,184,158,.2)',border:'rgba(42,184,158,.3)',text:'#72dcc8'},l:{bg:'rgba(212,136,42,.2)',border:'rgba(212,136,42,.3)',text:'#f4ac68'}};
+  const tc=t=>typeColors[t]||typeColors.e;
+  let h='<div style="padding:10px 8px;font-size:9px;letter-spacing:2px;color:var(--ghost);text-transform:uppercase;border-right:1px solid rgba(255,255,255,.05)">Plataforma<\/div>';
+  for(let d=0;d<15;d++){
+    const isT=d===0;
+    const dn=calDay(d).toLocaleDateString('es-CO',{weekday:'short'}).toUpperCase().slice(0,3);
+    const dd=calDay(d).getDate();
+    h+=`<div style="padding:10px 6px;text-align:center;border-right:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);${isT?'background:rgba(201,168,76,.07);border-bottom:2px solid var(--gold)':''}"><div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ghost)">${dn}<\/div><div style="font-size:22px;font-weight:700;color:var(--cream);font-family:Cormorant Garamond,serif;line-height:1">${dd}<\/div>${isT?'<div style="font-size:7px;background:var(--gold);color:#060908;border-radius:4px;padding:1px 5px;font-weight:800;letter-spacing:1px;margin-top:2px;display:inline-block">HOY<\/div>':''}<\/div>`;
   }
-
-  /* Data rows */
-  PLATS.forEach(function(p){
-    h+='<div class="cal-plat-cell"><div class="cal-plat-name" style="color:'+p.c+'">'+p.icon+' '+p.name+'<\/div><div class="cal-plat-freq">'+p.freq+'<\/div><\/div>';
-    for(var d=0;d<15;d++){
-      var isT=d===0;
-      var ps=posts.filter(function(x){return x.platform===p.id&&x.day===d;});
-      var inner=ps.map(function(post){
-        var typeClass={e:'pt-edu',n:'pt-ent',c:'pt-con',m:'pt-com',f:'pt-fac',l:'pt-col'}[post.type]||'pt-edu';
-        var typeLabel={e:'📚',n:'🎬',c:'💰',m:'🤝',f:'🎭',l:'🌟'}[post.type]||'📌';
-        var attach=buildAttach(post.attachments);
-                return '<div class="post-card '+typeClass+(post.done?' done':'')+'" data-id="'+post.id+'" draggable="true">'+
-          '<div class="post-title">'+(post.done?'✓ ':'')+post.title+'<\/div>'+
-          '<div class="post-meta"><span>'+typeLabel+'<\/span><\/div>'+
-          attach+
-          '<div class="post-actions">'+
-            '<button class="pact-btn" data-action="toggle">'+( post.done?'↩':'✓')+'<\/button>'+
-            '<button class="pact-btn" data-action="edit">✏<\/button>'+
-            '<button class="pact-btn" data-action="del">✕<\/button>'+
-          '<\/div>'+
-        '<\/div>';
+  PLATS.forEach(p=>{
+    h+=`<div style="padding:8px;border-right:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.04);display:flex;flex-direction:column;gap:3px;background:rgba(0,0,0,.08)"><div style="font-weight:700;color:${p.c};font-size:11px">${p.icon} ${p.name}<\/div><div style="font-size:8px;color:var(--ghost)">${p.freq}<\/div><\/div>`;
+    for(let d=0;d<15;d++){
+      const isT=d===0;
+      const ps=posts.filter(x=>x.platform===p.id&&x.day===d);
+      let inner=ps.map(post=>{
+        const col=tc(post.type);
+        /* Attachments */
+        let attHtml='';
+        if(post.attachments&&post.attachments.length){
+          attHtml='<div style="display:flex;gap:2px;flex-wrap:wrap;margin-top:3px">';
+          post.attachments.forEach(a=>{
+            if(a.type==='image'&&a.data){
+              attHtml+=`<img src="${a.data}" data-src="${a.data}" class="cal-att-img" style="width:24px;height:24px;object-fit:cover;border-radius:3px;cursor:zoom-in;border:1px solid rgba(255,255,255,.15)" title="${a.name}">`;
+            } else if(a.type==='video'&&a.data){
+              attHtml+=`<span class="cal-att-vid" data-src="${a.data}" style="font-size:10px;cursor:pointer;padding:1px 3px;background:rgba(255,255,255,.08);border-radius:3px" title="${a.name}">🎬<\/span>`;
+            } else if(a.type==='link'){
+              attHtml+=`<a href="${a.data}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:10px;padding:1px 3px;background:rgba(58,158,212,.15);border-radius:3px;text-decoration:none;color:#88d0f4" title="${a.data}">🔗<\/a>`;
+            } else if(a.type==='audio'&&a.data){
+              attHtml+=`<span class="cal-att-aud" data-src="${a.data}" style="font-size:10px;cursor:pointer;padding:1px 3px;background:rgba(255,255,255,.08);border-radius:3px" title="${a.name}">🎵<\/span>`;
+            } else {
+              attHtml+=`<span style="font-size:10px;padding:1px 3px;background:rgba(255,255,255,.08);border-radius:3px" title="${a.name}">📎<\/span>`;
+            }
+          });
+          attHtml+='<\/div>';
+        }
+        return `<div class="post-card" data-id="${post.id}" draggable="true" style="border-radius:6px;padding:5px 7px;margin-bottom:4px;cursor:grab;background:${col.bg};border:1px solid ${col.border};color:${col.text};user-select:none"><div style="${post.done?'text-decoration:line-through;opacity:.45':''}font-size:9px;font-weight:700;line-height:1.3">${post.title}<\/div>${attHtml}<div class="pact" style="display:none;gap:2px;margin-top:3px"><button class="pb" data-a="toggle" style="font-size:8px;padding:1px 5px;border-radius:3px;background:rgba(0,0,0,.35);border:none;color:inherit;cursor:pointer;font-family:inherit">${post.done?'↩':'✓'}<\/button><button class="pb" data-a="edit" style="font-size:8px;padding:1px 5px;border-radius:3px;background:rgba(0,0,0,.35);border:none;color:inherit;cursor:pointer;font-family:inherit">✏<\/button><button class="pb" data-a="del" style="font-size:8px;padding:1px 5px;border-radius:3px;background:rgba(192,68,68,.3);border:none;color:#f48888;cursor:pointer;font-family:inherit">✕<\/button><\/div><\/div>`;
       }).join('');
-      inner+='<button class="add-card-btn" data-day="'+d+'" data-plat="'+p.id+'">+ agregar<\/button>';
-      h+='<div class="cal-cell'+(isT?' today':'')+'" data-day="'+d+'" data-plat="'+p.id+'">'+inner+'<\/div>';
+      inner+=`<button class="add-btn" data-d="${d}" data-p="${p.id}" style="width:100%;padding:4px;border-radius:5px;background:transparent;border:1px dashed rgba(255,255,255,.1);color:var(--ghost);font-size:9px;cursor:pointer;font-family:inherit;text-align:center">+ agregar<\/button>`;
+      h+=`<div class="cal-cell" data-d="${d}" data-p="${p.id}" style="padding:6px;border-right:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);min-height:80px;${isT?'background:rgba(201,168,76,.04)':''}">${inner}<\/div>`;
     }
   });
-
   grid.innerHTML=h;
+  /* Hover actions */
+  grid.querySelectorAll('.post-card').forEach(c=>{
+    c.onmouseenter=()=>{const a=c.querySelector('.pact');if(a)a.style.display='flex';};
+    c.onmouseleave=()=>{const a=c.querySelector('.pact');if(a)a.style.display='none';};
+  });
   attachCalEvents();
   renderCalStats();
 }
 
 function attachCalEvents(){
-  var grid=document.getElementById('calGrid');
+  const grid=document.getElementById('calGrid');
   if(!grid)return;
-  /* Single delegated listener on the grid — much faster than per-element */
-  grid.addEventListener('click',function(e){
-    var btn=e.target.closest('.pact-btn');
-    if(btn){
-      e.stopPropagation();
-      var card=btn.closest('.post-card');
-      var id=card?+card.dataset.id:null;
-      if(id){
-        var a=btn.dataset.action;
-        if(a==='toggle')togglePost(id);
-        else if(a==='edit')editPost(id);
-        else if(a==='del')deletePostById(id);
-      }
-      return;
-    }
-    var addBtn=e.target.closest('.add-card-btn');
-    if(addBtn){openModal(+addBtn.dataset.day,addBtn.dataset.plat);return;}
-    var card=e.target.closest('.post-card');
+  grid.onclick=e=>{
+    /* Attachment previews */
+    const ai=e.target.closest('.cal-att-img');
+    if(ai){e.stopPropagation();showThumb(ai.dataset.src||ai.src);return;}
+    const av=e.target.closest('.cal-att-vid');
+    if(av){e.stopPropagation();showVid(av.dataset.src);return;}
+    const au=e.target.closest('.cal-att-aud');
+    if(au){e.stopPropagation();playAudio(au.dataset.src);return;}
+    /* Actions */
+    const pb=e.target.closest('.pb');
+    if(pb){e.stopPropagation();const id=+pb.closest('.post-card').dataset.id;const a=pb.dataset.a;if(a==='toggle')togglePost(id);else if(a==='edit')editPost(id);else if(a==='del')deletePostById(id);return;}
+    const ab=e.target.closest('.add-btn');
+    if(ab){openModal(+ab.dataset.d,ab.dataset.p);return;}
+    const card=e.target.closest('.post-card');
     if(card&&e.detail===2)editPost(+card.dataset.id);
-  });
-  /* Drag on post cards */
-  grid.addEventListener('dragstart',function(e){
-    var card=e.target.closest('.post-card');
-    if(card){e.dataTransfer.setData('text/plain',card.dataset.id);card.classList.add('dragging');}
-    var idea=e.target.closest('.gen-idea');
-    if(idea){e.dataTransfer.setData('gen-idea',JSON.stringify({title:idea.dataset.idea,type:idea.dataset.type,plat:idea.dataset.plat}));}
-  });
-  grid.addEventListener('dragend',function(e){
-    var card=e.target.closest('.post-card');
-    if(card)card.classList.remove('dragging');
-  });
-  /* Drop on cells */
-  grid.addEventListener('dragover',function(e){
-    var cell=e.target.closest('.cal-cell');
-    if(cell){e.preventDefault();cell.classList.add('drag-over');}
-  });
-  grid.addEventListener('dragleave',function(e){
-    var cell=e.target.closest('.cal-cell');
-    if(cell)cell.classList.remove('drag-over');
-  });
-  grid.addEventListener('drop',function(e){
-    var cell=e.target.closest('.cal-cell');
-    if(!cell)return;
-    e.preventDefault();cell.classList.remove('drag-over');
-    /* Post drag */
-    var rawId=e.dataTransfer.getData('text/plain');
-    if(rawId){
-      var p=posts.find(function(x){return x.id===+rawId;});
-      if(p){p.day=+cell.dataset.day;p.platform=cell.dataset.plat;savePosts();renderCal();return;}
-    }
-    /* Generator idea drag */
-    var rawIdea=e.dataTransfer.getData('gen-idea');
-    if(rawIdea){
-      var d=JSON.parse(rawIdea);
-      posts.push({id:nid++,done:false,platform:cell.dataset.plat||d.plat,day:+cell.dataset.day,title:d.title,type:d.type,notes:'',attachments:[]});
-      savePosts();renderCal();
-    }
-  });
+  };
+  grid.ondragstart=e=>{
+    const card=e.target.closest('.post-card');
+    if(card){e.dataTransfer.setData('postId',card.dataset.id);card.style.opacity='.35';}
+    const idea=e.target.closest('[data-idea]');
+    if(idea)e.dataTransfer.setData('ideaData',JSON.stringify({title:idea.dataset.idea,type:idea.dataset.type,plat:idea.dataset.plat}));
+  };
+  grid.ondragend=e=>{const c=e.target.closest('.post-card');if(c)c.style.opacity='1';};
+  grid.ondragover=e=>{const cell=e.target.closest('.cal-cell');if(cell){e.preventDefault();cell.style.background='rgba(114,212,138,.08)';}};
+  grid.ondragleave=e=>{const cell=e.target.closest('.cal-cell');if(cell)cell.style.background='';};
+  grid.ondrop=e=>{
+    const cell=e.target.closest('.cal-cell');if(!cell)return;
+    e.preventDefault();cell.style.background='';
+    const pid=e.dataTransfer.getData('postId');
+    if(pid){const p=posts.find(x=>x.id===+pid);if(p){p.day=+cell.dataset.d;p.platform=cell.dataset.p;savePosts();renderCal();}return;}
+    const raw=e.dataTransfer.getData('ideaData');
+    if(raw){const d=JSON.parse(raw);posts.push({id:nid++,done:false,platform:cell.dataset.p||d.plat,day:+cell.dataset.d,title:d.title,type:d.type,notes:'',attachments:[]});savePosts();renderCal();}
+  };
 }
 
-function togglePost(id){
-  var p=posts.find(function(x){return x.id===id;});
-  if(p){p.done=!p.done;savePosts();renderCal();}
-}
-function deletePostById(id){
-  var p=posts.find(function(x){return x.id===id;});
-  if(!p||!confirm('¿Eliminar "'+p.title+'"?'))return;
-  posts=posts.filter(function(x){return x.id!==id;});
-  savePosts();renderCal();
-}
-
+function togglePost(id){const p=posts.find(x=>x.id===id);if(p){p.done=!p.done;savePosts();renderCal();}}
+function deletePostById(id){const p=posts.find(x=>x.id===id);if(!p||!confirm(`¿Eliminar "${p.title}"?`))return;posts=posts.filter(x=>x.id!==id);savePosts();renderCal();}
 function renderCalStats(){
-  var total=posts.length,done=posts.filter(function(p){return p.done;}).length;
+  const total=posts.length,done=posts.filter(p=>p.done).length;
   document.getElementById('calStats').innerHTML=
-    '<div class="cstat"><div class="cstat-v">'+total+'<\/div><div class="cstat-l">Planeados<\/div><\/div>'+
-    '<div class="cstat"><div class="cstat-v" style="color:var(--green-ll)">'+done+'<\/div><div class="cstat-l">Completados<\/div><\/div>'+
-    '<div class="cstat"><div class="cstat-v" style="color:var(--gold)">'+posts.filter(function(p){return p.type==='c';}).length+'<\/div><div class="cstat-l">Conversión<\/div><\/div>'+
-    '<div class="cstat"><div class="cstat-v" style="color:#88d0f4">'+posts.filter(function(p){return p.type==='e';}).length+'<\/div><div class="cstat-l">Educar<\/div><\/div>'+
-    '<div class="cstat"><div class="cstat-v" style="color:#c0a4f4">'+posts.filter(function(p){return p.type==='n';}).length+'<\/div><div class="cstat-l">Entretener<\/div><\/div>';
+    `<div style="background:var(--g1);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 16px"><div style="font-family:Cormorant Garamond,serif;font-size:24px;font-weight:700;color:var(--cream)">${total}<\/div><div style="font-size:9px;letter-spacing:1px;color:var(--ghost);text-transform:uppercase;margin-top:1px">Planeados<\/div><\/div>
+    <div style="background:var(--g1);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 16px"><div style="font-family:Cormorant Garamond,serif;font-size:24px;font-weight:700;color:var(--green-ll)">${done}<\/div><div style="font-size:9px;letter-spacing:1px;color:var(--ghost);text-transform:uppercase;margin-top:1px">Completados<\/div><\/div>
+    <div style="background:var(--g1);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 16px"><div style="font-family:Cormorant Garamond,serif;font-size:24px;font-weight:700;color:var(--gold)">${posts.filter(p=>p.type==='c').length}<\/div><div style="font-size:9px;letter-spacing:1px;color:var(--ghost);text-transform:uppercase;margin-top:1px">Conversión<\/div><\/div>`;
 }
 
-/* =
-   MODAL
-= */
-var _editId=null;
-var _attachments=[];
+/* === MEDIA PREVIEW HELPERS === */
+function showThumb(src){
+  const o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer';
+  o.onclick=()=>document.body.removeChild(o);
+  const img=document.createElement('img');img.src=src;
+  img.style.cssText='max-width:92vw;max-height:92vh;border-radius:10px;object-fit:contain';
+  o.appendChild(img);document.body.appendChild(o);
+}
+function showVid(src){
+  const o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer';
+  o.onclick=()=>document.body.removeChild(o);
+  const v=document.createElement('video');v.src=src;v.controls=true;v.autoplay=true;
+  v.style.cssText='max-width:92vw;max-height:90vh;border-radius:10px';
+  v.onclick=e=>e.stopPropagation();
+  o.appendChild(v);document.body.appendChild(o);
+}
+function playAudio(src){
+  const o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer';
+  o.onclick=()=>document.body.removeChild(o);
+  const a=document.createElement('audio');a.src=src;a.controls=true;a.autoplay=true;
+  a.style.cssText='width:320px;cursor:auto';a.onclick=e=>e.stopPropagation();
+  o.appendChild(a);document.body.appendChild(o);
+}
 
+/* === MODAL === */
+var _editId=null,_attachments=[];
 function openModal(day,plat){
-  _editId=null;
-  _attachments=[];
-  var ds=document.getElementById('mDay');
-  ds.innerHTML='';
-  for(var d=0;d<15;d++){var o=document.createElement('option');o.value=d;o.textContent=dayLabel(d);ds.appendChild(o);}
-  if(day!==undefined)ds.value=day;
-  if(plat)document.getElementById('mPlat').value=plat;
+  _editId=null;_attachments=[];
+  const ds=document.getElementById('mDay');
+  if(ds){ds.innerHTML='';for(let d=0;d<15;d++){const o=document.createElement('option');o.value=d;o.textContent=dayLabel(d);ds.appendChild(o);}if(day!=null)ds.value=day;}
+  const mp=document.getElementById('mPlat');if(mp&&plat)mp.value=plat;
   document.getElementById('mTitle').value='';
   document.getElementById('mNotes').value='';
   document.getElementById('mtitle').textContent='Nuevo Post';
   document.getElementById('mSave').textContent='Guardar ✓';
   document.getElementById('mDel').style.display='none';
   document.getElementById('mDone').style.display='none';
-  selType='e';
-  document.querySelectorAll('.mpill').forEach(function(p){p.className='mpill';});
+  selType='e';document.querySelectorAll('.mpill').forEach(p=>p.className='mpill');
   renderAttachPreview();
-  document.getElementById('attachInputArea').innerHTML='';
-  document.getElementById('mbg').classList.add('open');
-  setTimeout(function(){document.getElementById('mTitle').focus();},120);
+  const ia=document.getElementById('attachInputArea');if(ia)ia.innerHTML='';
+  const mbg=document.getElementById('mbg');
+  mbg.style.opacity='1';mbg.style.pointerEvents='all';
+  mbg.querySelector('div').style.transform='none';
+  setTimeout(()=>document.getElementById('mTitle').focus(),120);
 }
-function closeModal(){document.getElementById('mbg').classList.remove('open');document.getElementById('attachInputArea').innerHTML='';}
+function closeModal(){
+  const mbg=document.getElementById('mbg');
+  mbg.style.opacity='0';mbg.style.pointerEvents='none';
+}
 function outModal(e){if(e.target===document.getElementById('mbg'))closeModal();}
-function sp(type,el){selType=type;document.querySelectorAll('.mpill').forEach(function(p){p.className='mpill';});el.classList.add('s'+type);}
-
+function sp(type,el){selType=type;document.querySelectorAll('.mpill').forEach(p=>p.className='mpill');el.classList.add('s'+type);}
 function editPost(id){
-  var p=posts.find(function(x){return x.id===id;});
-  if(!p)return;
-  _editId=id;
-  _attachments=(p.attachments||[]).slice();
+  const p=posts.find(x=>x.id===id);if(!p)return;
+  _editId=id;_attachments=(p.attachments||[]).slice();
   openModal(p.day,p.platform);
-  setTimeout(function(){
+  setTimeout(()=>{
     document.getElementById('mTitle').value=p.title;
     document.getElementById('mNotes').value=p.notes||'';
     document.getElementById('mDay').value=p.day;
@@ -1211,320 +1305,248 @@ function editPost(id){
     document.getElementById('mDel').style.display='block';
     document.getElementById('mDone').style.display='block';
     document.getElementById('mDone').textContent=p.done?'↩ Marcar Pendiente':'✓ Marcar Hecho';
-    selType=p.type;
-    document.querySelectorAll('.mpill').forEach(function(x){x.className='mpill';});
-    var pill=document.querySelector('.mpill[data-t="'+p.type+'"]');
-    if(pill)pill.classList.add('s'+p.type);
-    renderAttachPreview();
-    document.getElementById('mTitle').focus();
+    selType=p.type;document.querySelectorAll('.mpill').forEach(x=>x.className='mpill');
+    const pill=document.querySelector(`.mpill[data-t="${p.type}"]`);if(pill)pill.classList.add('s'+p.type);
+    renderAttachPreview();document.getElementById('mTitle').focus();
   },80);
 }
-
-function deletePost(){
-  if(_editId===null)return;
-  deletePostById(_editId);
-  closeModal();
-}
-function toggleFromModal(){
-  if(_editId===null)return;
-  togglePost(_editId);
-  closeModal();
-}
+function deletePost(){if(_editId==null)return;deletePostById(_editId);closeModal();}
+function toggleFromModal(){if(_editId==null)return;togglePost(_editId);closeModal();}
 function savePost(){
-  var title=document.getElementById('mTitle').value.trim();
+  const title=document.getElementById('mTitle').value.trim();
   if(!title){document.getElementById('mTitle').focus();return;}
-  var data={platform:document.getElementById('mPlat').value,day:+document.getElementById('mDay').value,title:title,type:selType,notes:document.getElementById('mNotes').value,attachments:_attachments.slice()};
-  if(_editId!==null){
-    var p=posts.find(function(x){return x.id===_editId;});
-    if(p)Object.assign(p,data);
-  } else {
-    posts.push(Object.assign({id:nid++,done:false},data));
-  }
+  const data={platform:document.getElementById('mPlat').value,day:+document.getElementById('mDay').value,title,type:selType,notes:document.getElementById('mNotes').value,attachments:_attachments.slice()};
+  if(_editId!=null){const p=posts.find(x=>x.id===_editId);if(p)Object.assign(p,data);}
+  else posts.push({id:nid++,done:false,...data});
   closeModal();renderCal();savePosts();
 }
 
-/* =
-   ATTACHMENTS
-= */
+/* === ATTACHMENTS === */
 function toggleAttach(type){
-  var area=document.getElementById('attachInputArea');
-  /* toggle off if same type already shown */
+  const area=document.getElementById('attachInputArea');
   if(area.dataset.type===type){area.innerHTML='';area.dataset.type='';return;}
   area.dataset.type=type;
-  if(type==='image'||type==='file'||type==='audio'){
-    var accept={image:'image/*',audio:'audio/*',file:'*/*'}[type];
-    area.innerHTML='<input type="file" accept="'+accept+'" style="display:block;margin-top:8px;color:var(--cream);font-size:12px;width:100%" onchange="addFileAttach(this,\''+type+'\')"/>';
-  } else if(type==='link'){
-    area.innerHTML='<div class="attach-link-input" style="margin-top:8px"><input class="fi" id="linkUrl" placeholder="https://..." style="font-size:12px"><button class="btn btn-o" style="padding:10px 14px;font-size:11px" onclick="addLinkAttach()">+ Agregar<\/button><\/div>';
+  if(type==='link'){
+    area.innerHTML='<div style="display:flex;gap:8px;margin-top:8px"><input class="fi" id="linkUrl" placeholder="https://..." style="flex:1;font-size:12px"><button class="btn btn-o" style="padding:10px 14px;font-size:11px" onclick="addLinkAttach()">+ Agregar<\/button><\/div>';
+  } else {
+    const accept={image:'image/*',video:'video/*',audio:'audio/*',file:'*/*'}[type]||'*/*';
+    const inp=document.createElement('input');
+    inp.type='file';inp.accept=accept;
+    inp.style.cssText='display:block;margin-top:8px;color:var(--cream);font-size:12px;width:100%';
+    inp.onchange=()=>addFileAttach(inp,type);
+    area.innerHTML='';area.appendChild(inp);
   }
 }
 function addFileAttach(input,type){
-  var file=input.files[0];if(!file)return;
-  var reader=new FileReader();
-  reader.onload=function(ev){
-    _attachments.push({type:type,name:file.name,data:ev.target.result});
+  const file=input.files[0];if(!file)return;
+  if(file.size>209715200){showToast('✗ '+file.name+' supera 200MB',null,3000);return;}
+  const r=new FileReader();
+  r.onload=ev=>{
+    _attachments.push({type,name:file.name,data:ev.target.result});
     renderAttachPreview();
-    document.getElementById('attachInputArea').innerHTML='';
-    document.getElementById('attachInputArea').dataset.type='';
+    const area=document.getElementById('attachInputArea');
+    area.innerHTML='';area.dataset.type='';
   };
-  if(type==='image')reader.readAsDataURL(file);
-  else reader.readAsDataURL(file);
+  r.readAsDataURL(file);
 }
 function addLinkAttach(){
-  var url=document.getElementById('linkUrl').value.trim();
+  let url=document.getElementById('linkUrl').value.trim();
   if(!url)return;
+  if(!url.startsWith('http'))url='https://'+url;
   _attachments.push({type:'link',name:url,data:url});
   renderAttachPreview();
-  document.getElementById('attachInputArea').innerHTML='';
-  document.getElementById('attachInputArea').dataset.type='';
+  const area=document.getElementById('attachInputArea');
+  area.innerHTML='';area.dataset.type='';
 }
 function removeAttach(i){_attachments.splice(i,1);renderAttachPreview();}
 function renderAttachPreview(){
-  var el=document.getElementById('attachPreview');
-  if(!el)return;
-  el.innerHTML=_attachments.map(function(a,i){
-    var content='';
+  const el=document.getElementById('attachPreview');if(!el)return;
+  el.innerHTML=_attachments.map((a,i)=>{
+    let preview='';
     if(a.type==='image'&&a.data){
-      content='<img src="'+a.data+'" style="width:52px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0;cursor:zoom-in" onclick="showThumb(this.src)" alt="preview"><\/img>';
+      preview=`<img src="${a.data}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0;cursor:zoom-in;border:1px solid rgba(255,255,255,.15)" onclick="showThumb(this.src)">`;
+    } else if(a.type==='video'&&a.data){
+      preview=`<video src="${a.data}" style="width:80px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#000;cursor:pointer" preload="metadata" muted onclick="showVid(this.src)"><\/video>`;
     } else if(a.type==='audio'&&a.data){
-      content='<audio controls src="'+a.data+'" style="height:32px;flex:1;min-width:0"><\/audio>';
+      preview=`<audio controls src="${a.data}" style="height:32px;min-width:180px" onclick="event.stopPropagation()"><\/audio>`;
+    } else if(a.type==='link'){
+      preview=`<div style="width:52px;height:52px;border-radius:6px;background:rgba(58,158,212,.15);border:1px solid rgba(58,158,212,.3);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🔗<\/div>`;
     } else {
-      var icon={image:'🖼',audio:'🎵',link:'🔗',file:'📎'}[a.type]||'📎';
-      content='<span style="font-size:24px;flex-shrink:0">'+icon+'<\/span>';
+      preview=`<div style="width:52px;height:52px;border-radius:6px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">📎<\/div>`;
     }
-    return '<div class="attach-item" style="align-items:center">'+
-      content+
-      '<span class="attach-item-name" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px">'+a.name+'<\/span>'+
-      '<span class="attach-item-rm" onclick="removeAttach('+i+')" style="cursor:pointer;padding:4px 8px;border-radius:6px;background:rgba(192,68,68,.15);color:#f48888;font-size:11px;flex-shrink:0">✕<\/span>'+
-    '<\/div>';
+    const openBtn=a.type==='link'?`<a href="${a.data}" target="_blank" rel="noopener" style="font-size:9px;color:#88d0f4;text-decoration:none;white-space:nowrap;flex-shrink:0;padding:4px 8px;background:rgba(58,158,212,.1);border-radius:5px" onclick="event.stopPropagation()">Abrir ↗<\/a>`:'';
+    return `<div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border-radius:8px;padding:8px 12px;font-size:11px;margin-bottom:6px">${preview}<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--cream)">${a.name}<\/span>${openBtn}<span onclick="removeAttach(${i})" style="cursor:pointer;padding:3px 7px;border-radius:5px;background:rgba(192,68,68,.15);color:#f48888;font-size:10px;flex-shrink:0">✕<\/span><\/div>`;
   }).join('');
 }
 
-/* =
-   AI CONTENT GENERATOR
-= */
-var GEN_IDEAS={
-  educate:{savings:['¿Cuánto gastas de más en pelotas nuevas? El math honesto','La guía definitiva: AAAA vs AAA vs AA — cuál es para ti','7 razones por las que los pros usan pelotas usadas (y tú también deberías)'],quality:['Nuestro sistema de 7 puntos para clasificar cada pelota','Cómo rechazamos el 30% de cada lote — y por qué importa','ASMR grading: así inspeccionamos 500 Pro V1 en una tarde'],eco:['Cuántas pelotas terminan en lagos de golf cada año (número te va a sorprender)','El math eco: nueva vs reciclada — quién contamina más','Tu Pro V1 tiene segunda vida — aquí exactamente cómo']},
-  entertain:{savings:['Jugué 18 hoyos con pelotas de $1.50. Resultado te va a sorprender','$54 vs $18 la docena — test ciego con 5 golfistas','Reto: solo pelotas AKA por 30 días. ¿Subiré mi hándicap?'],quality:['Test ciego: ¿puede un pro diferenciar nueva de AAAA? (spoiler: no)','Pelota del lago → mint AAAA en 45 segundos — watch time máximo','Clasificando 200 Pro V1 en tiempo récord — el ASMR del golf'],eco:['Saqué 200 pelotas de un lago en un día — lo que encontré adentro','Loop infinito: 500 pelotas a la lavadora y vuelven mint','Encontré un Hole-in-One ball entre las usadas...']},
-  convert:{savings:['Flash sale: Pro V1x AAAA 24u — $42.22 hoy solamente','Código WELCOME10 activo — 10% off tu primer pedido. 24 horas.','Calcula tu ahorro real: tipo cuántas rondas juegas al año'],quality:['AAAA grade o te devolvemos el dinero. Sin preguntas.','Cada pelota inspeccionada. Esta es la razón de nuestro 97.9% en eBay.','Rechazamos 3,000 pelotas la semana pasada. Aquí las razones.'],social:['1 de cada 3 clientes reordena en 30 días. Te decimos por qué.','\"Pensé que era un engaño. Luego abrí la caja.\" — David R., Texas','Clasificación real de 847 reseñas en eBay: el 97.9% dice que sí.']},
-  community:{social:['¿Cuánto ahorras tú por temporada? Comparte tu cálculo','Reto #AKAGolf: tú decides el shot — nosotros ponemos las pelotas','Feature Friday: la ronda más épica de la semana con pelotas AKA'],savings:['Poll: ¿seguirías usando pelotas nuevas si el performance es igual?','Tag a buddy que necesita dejar de tirar dinero en pelotas nuevas','¿Cuál es tu grado favorito? El debate real del carrito de golf']},
-  faceless:{savings:['Texto overlay: Pro V1 nueva $54 → AKA AAAA $18. La misma. ✓','Screen record calculadora de ahorro: $270 menos por temporada','Price reveal: precio tachado, precio AKA. Loop 3 segundos.'],quality:['ASMR overhead: manos clasificando Pro V1 por grado — trending audio','Close-up macro: la superficie de una AAAA bajo lupa. Pasa/falla.','Split screen: bola lodosa del lago → mint blanca AAAA'],eco:['Animación contador: X pelotas recicladas hoy','Timelapse: 1,000 pelotas → limpias → clasificadas → empacadas','Loop satisfactorio: lavadora industrial de pelotas de golf']},
-  collab:{savings:['\"Solo usé AKA por 30 días. Mi hándicap cambió.\" — @bengalaaa','Savings challenge: 18 hoyos con presupuesto de $1.50/pelota','\"Mi caddie dijo que estaba loco. Mira qué pasó.\"'],quality:['Coach PGA evalúa el sistema de grados AAAA de AKA — live','Launch monitor: AKA AAAA vs Titleist nueva. TrackMan no miente.','\"Le di estas al mejor golfista de mi club. Su reacción...\"'],social:['Torneo de equipo: todos con AKA. Recap honesto.','Club challenge: 10 golfistas, test ciego, cuántos notan diferencia','30-day series: @bengalaaa y solo pelotas AKA — 5 videos, 1 brief']},
-};
-
+/* === AI GENERATOR === */
 function runGen(){
-  var type=document.getElementById('gType').value;
-  var plat=document.getElementById('gPlat').value;
-  var topic=document.getElementById('gTopic').value;
-  var btn=document.getElementById('genBtn');
-  btn.textContent='⏳ Generando...';btn.classList.add('loading');
-  setTimeout(function(){
-    btn.textContent='⚡ Generar Ideas';btn.classList.remove('loading');
-    var topicKey=topic==='comparison'?'savings':topic==='howto'?'quality':topic;
+  const type=document.getElementById('gType').value;
+  const plat=document.getElementById('gPlat').value;
+  const topic=document.getElementById('gTopic').value;
+  const btn=document.getElementById('genBtn');
+  if(btn){btn.textContent='⏳ Generando...';btn.disabled=true;}
+  setTimeout(()=>{
+    if(btn){btn.textContent='⚡ Generar Ideas';btn.disabled=false;}
+    const topicKey=topic==='comparison'?'savings':topic==='howto'?'quality':topic;
     var ideas=(GEN_IDEAS[type]&&GEN_IDEAS[type][topicKey])||(GEN_IDEAS[type]&&GEN_IDEAS[type][Object.keys(GEN_IDEAS[type])[0]])||['Intenta otra combinación.'];
-    var typeMap={educate:'e',entertain:'n',convert:'c',community:'m',faceless:'f',collab:'l'};
-    var platIcon={tiktok:'📱',instagram:'📸',facebook:'📘',youtube:'▶️',email:'📧',website:'🌐'}[plat]||'📌';
-    document.getElementById('genOut').innerHTML='<div class="gen-results">'+ideas.map(function(idea){
-      return '<div class="gen-idea" draggable="true" data-idea="'+idea.replace(/"/g,'&quot;')+'" data-type="'+typeMap[type]+'" data-plat="'+plat+'">'+
-        '<div class="gen-idea-txt">'+platIcon+' '+idea+'<\/div>'+
-        '<div class="gen-idea-actions">'+
-          '<button class="gen-sched-btn" onclick="schedGenIdea(\''+idea.replace(/'/g,"\\'")+'\',' +'\''+typeMap[type]+'\',\''+plat+'\')">+ Programar<\/button>'+
-          '<button class="gen-copy-btn" onclick="copyIdea(this,\''+idea.replace(/'/g,"\\'")+'\')" >Copiar<\/button>'+
-        '<\/div>'+
-      '<\/div>';
+    const typeMap={educate:'e',entertain:'n',convert:'c',community:'m',faceless:'f',collab:'l'};
+    const platIcon={tiktok:'📱',instagram:'📸',facebook:'📘'}[plat]||'📌';
+    const t=typeMap[type]||'e';
+    const out=document.getElementById('genOut');
+    out.innerHTML='<div style="display:flex;flex-direction:column;gap:8px">'+ideas.map((idea,idx)=>{
+      const div=document.createElement('div');
+      div.style.cssText='background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;cursor:grab';
+      div.draggable=true;
+      div.dataset.idea=idea;div.dataset.type=t;div.dataset.plat=plat;
+      div.innerHTML=`<div style="font-size:12px;color:var(--cream);line-height:1.45;margin-bottom:8px">${platIcon} ${idea}<\/div><div style="display:flex;gap:6px"><button class="gen-sched" style="flex:1;padding:5px 8px;background:rgba(114,212,138,.12);border:1px solid rgba(114,212,138,.25);border-radius:6px;color:var(--green-ll);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">+ Programar<\/button><button class="gen-copy" style="padding:5px 8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--ghost);font-size:10px;cursor:pointer;font-family:inherit">Copiar<\/button><\/div>`;
+      div.querySelector('.gen-sched').onclick=()=>schedGenIdea(idea,t,plat);
+      div.querySelector('.gen-copy').onclick=function(){navigator.clipboard.writeText(idea).then(()=>{this.textContent='✓';setTimeout(()=>this.textContent='Copiar',1500);}).catch(()=>{});};
+      div.ondragstart=e=>e.dataTransfer.setData('ideaData',JSON.stringify({title:idea,type:t,plat}));
+      return div.outerHTML;
     }).join('')+'<\/div>';
-    /* Make gen-idea cards draggable into calendar */
-    document.querySelectorAll('.gen-idea[draggable]').forEach(function(el){
-      el.addEventListener('dragstart',function(e){
-        e.dataTransfer.setData('gen-idea',JSON.stringify({title:el.dataset.idea,type:el.dataset.type,plat:el.dataset.plat}));
-      });
+    /* Re-attach drag events after setting innerHTML */
+    out.querySelectorAll('[draggable=true]').forEach(el=>{
+      el.ondragstart=e=>e.dataTransfer.setData('ideaData',JSON.stringify({title:el.dataset.idea,type:el.dataset.type,plat:el.dataset.plat}));
+      el.querySelector('.gen-sched').onclick=()=>schedGenIdea(el.dataset.idea,el.dataset.type,el.dataset.plat);
+      el.querySelector('.gen-copy').onclick=function(){navigator.clipboard.writeText(el.dataset.idea).then(()=>{this.textContent='✓';setTimeout(()=>this.textContent='Copiar',1500);}).catch(()=>{});};
     });
-  },600);
+  },500);
 }
-
 function schedGenIdea(title,type,plat){
   openModal(0,plat);
-  setTimeout(function(){
+  setTimeout(()=>{
     document.getElementById('mTitle').value=title;
-    selType=type;
-    document.querySelectorAll('.mpill').forEach(function(p){p.className='mpill';});
-    var pill=document.querySelector('.mpill[data-t="'+type+'"]');
-    if(pill)pill.classList.add('s'+type);
+    selType=type;document.querySelectorAll('.mpill').forEach(p=>p.className='mpill');
+    const pill=document.querySelector(`.mpill[data-t="${type}"]`);if(pill)pill.classList.add('s'+type);
   },150);
 }
-function copyIdea(btn,text){
-  navigator.clipboard.writeText(text).then(function(){btn.textContent='✓ Copiado';setTimeout(function(){btn.textContent='Copiar';},1500);});
+
+/* === DOWNLOAD === */
+function downloadCalendar(){
+  if(typeof html2canvas==='undefined'){alert('Cargando...');return;}
+  const el=document.getElementById('calScrollWrap')||document.getElementById('calGrid');
+  if(!el)return;
+  html2canvas(el,{backgroundColor:'#060908',scale:2,useCORS:true,logging:false}).then(c=>{
+    const a=document.createElement('a');a.download='AKA_Cal_'+new Date().toISOString().slice(0,10)+'.png';a.href=c.toDataURL('image/png');a.click();
+  });
+}
+function downloadCalJSON(){
+  const b=new Blob([JSON.stringify({fecha:new Date().toLocaleDateString('es-CO'),posts},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='AKA_Cal_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 
-/* drag handled in attachCalEvents */
+/* === MEDIA === */
 
-/* =
-   KEYBOARD SHORTCUTS
-= */
-document.addEventListener('keydown',function(e){
-  var isOpen=document.getElementById('mbg').classList.contains('open');
-  var tag=(document.activeElement||{}).tagName||'';
-  var inField=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
-  if(e.key==='Escape'){closeModal();return;}
-  if(e.key==='Tab'&&!isOpen&&!inField){e.preventDefault();openModal();return;}
-  if(e.key==='Enter'&&isOpen&&tag!=='TEXTAREA'&&tag!=='BUTTON'){e.preventDefault();savePost();}
-});
 
-/* =
-   MEDIA
-= */
-var LSM='aka_media_v1';
-var mediaFiles=[];
-function saveMedia(){try{localStorage.setItem(LSM,JSON.stringify(mediaFiles));}catch(e){alert('Archivo muy grande.');}}
-function loadMedia(){try{var s=localStorage.getItem(LSM);if(s)mediaFiles=JSON.parse(s)||[];}catch(e){}}
+function saveMedia(){try{localStorage.setItem(LSM,JSON.stringify(mediaFiles));}catch(e){alert('Archivo muy grande para localStorage. Descárgalo antes de cerrar.');}}
+function loadMedia(){try{const s=localStorage.getItem(LSM);if(s)mediaFiles=JSON.parse(s)||[];}catch(e){}}
 function handleFiles(list){
   Array.from(list).forEach(function(file){
-    if(file.size>52428800){alert(file.name+' supera 50MB.');return;}
+    if(file.size>209715200){showToast('✗ '+file.name+' supera 200MB',null,3000);return;}
+    var tid='up'+Date.now();
+    showToast('⏳ Cargando '+file.name+'...',tid,0);
     var r=new FileReader();
-    r.onload=function(ev){mediaFiles.push({id:Date.now()+Math.random(),name:file.name,type:file.type,size:file.size,data:ev.target.result,added:new Date().toLocaleDateString('es-CO')});saveMedia();renderMedia();};
+    r.onprogress=function(ev){if(ev.lengthComputable)updateToast(tid,'⏳ '+Math.round(ev.loaded/ev.total*100)+'%  '+file.name);};
+    r.onload=function(ev){
+      mediaFiles.push({id:Date.now()+Math.random(),name:file.name,type:file.type,size:file.size,data:ev.target.result,added:new Date().toLocaleDateString('es-CO')});
+      saveMedia();renderMedia();
+      updateToast(tid,'✓ '+file.name,2500);
+    };
+    r.onerror=function(){updateToast(tid,'✗ Error al cargar '+file.name,3000);};
     r.readAsDataURL(file);
   });
 }
-function deleteMedia(id){
-  var f=mediaFiles.find(function(x){return x.id===id;});
-  if(!f||!confirm('¿Eliminar "'+f.name+'"?'))return;
-  mediaFiles=mediaFiles.filter(function(x){return x.id!==id;});
-  saveMedia();renderMedia();
-}
+function deleteMedia(id){const f=mediaFiles.find(x=>x.id===id);if(!f||!confirm(`¿Eliminar "${f.name}"?`))return;mediaFiles=mediaFiles.filter(x=>x.id!==id);saveMedia();renderMedia();}
+function downloadMedia(id){const f=mediaFiles.find(x=>x.id===id);if(!f)return;const a=document.createElement('a');a.href=f.data;a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>document.body.removeChild(a),100);}
+function viewMedia(id){const f=mediaFiles.find(x=>x.id===id);if(!f)return;if(f.type.startsWith('image'))showThumb(f.data);else if(f.type.startsWith('video'))showVid(f.data);}
 function renderMedia(){
-  var grid=document.getElementById('mediaGrid');
-  var stats=document.getElementById('mediaStats');
+  const grid=document.getElementById('mediaGrid');
+  const stats=document.getElementById('mediaStats');
   if(!grid)return;
-  var imgs=mediaFiles.filter(function(f){return f.type.startsWith('image');});
-  var vids=mediaFiles.filter(function(f){return f.type.startsWith('video');});
-  var mb=(mediaFiles.reduce(function(a,f){return a+f.size;},0)/1048576).toFixed(1);
-  stats.innerHTML=mediaFiles.length?
-    '<div class="mstat"><strong>'+mediaFiles.length+'<\/strong><span>Archivos<\/span><\/div>'+
-    '<div class="mstat"><strong>'+imgs.length+'<\/strong><span>Imágenes<\/span><\/div>'+
-    '<div class="mstat"><strong>'+vids.length+'<\/strong><span>Videos<\/span><\/div>'+
-    '<div class="mstat"><strong>'+mb+' MB<\/strong><span>Almacenado<\/span><\/div>'
-    :'';
-  if(!mediaFiles.length){
-    grid.innerHTML='<div class="media-empty">📂 Sin archivos.<br>Arrastra imágenes o videos arriba.<\/div>';
-    return;
-  }
-  grid.innerHTML=mediaFiles.map(function(f){
-    var isImg=f.type.startsWith('image');
-    var isVid=f.type.startsWith('video');
-    var preview='';
-    if(isImg){
-      preview='<div class="media-preview-wrap" onclick="viewMedia('+f.id+')">'+
-        '<img class="media-img" src="'+f.data+'" alt="'+f.name+'" loading="lazy">'+
-        '<div class="media-zoom-hint">🔍 clic para ampliar<\/div>'+
-      '<\/div>';
-    } else if(isVid){
-      preview='<video class="media-vid" src="'+f.data+'" controls preload="metadata" '+
-        'style="width:100%;display:block;max-height:200px;background:#000"><\/video>';
-    } else {
-      preview='<div class="media-file-icon">📎<\/div>';
-    }
-    return '<div class="media-card">'+
-      preview+
-      '<div class="media-info">'+
-        '<div class="media-name" title="'+f.name+'">'+f.name+'<\/div>'+
-        '<div class="media-meta">'+(isImg?'🖼 Imagen':isVid?'🎬 Video':'📎 Archivo')+
-          ' · '+(f.size/1048576).toFixed(2)+' MB · '+f.added+'<\/div>'+
-        '<div class="media-btns">'+
-          '<button class="mbtn-dl" onclick="downloadMedia('+f.id+')">⬇ Descargar original<\/button>'+
-          '<button class="mbtn-rm" onclick="deleteMedia('+f.id+')">✕<\/button>'+
-        '<\/div>'+
-      '<\/div>'+
-    '<\/div>';
+  const imgs=mediaFiles.filter(f=>f.type.startsWith('image'));
+  const vids=mediaFiles.filter(f=>f.type.startsWith('video'));
+  const mb=(mediaFiles.reduce((a,f)=>a+f.size,0)/1048576).toFixed(1);
+  if(stats)stats.innerHTML=mediaFiles.length?`<div style="background:var(--g1);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 18px"><strong style="display:block;font-family:Cormorant Garamond,serif;font-size:22px;font-weight:700;color:var(--cream)">${mediaFiles.length}<\/strong><span style="font-size:9px;color:var(--ghost);letter-spacing:1px;text-transform:uppercase">Archivos<\/span><\/div><div style="background:var(--g1);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 18px"><strong style="display:block;font-family:Cormorant Garamond,serif;font-size:22px;font-weight:700;color:var(--cream)">${imgs.length}<\/strong><span style="font-size:9px;color:var(--ghost);letter-spacing:1px;text-transform:uppercase">Imágenes<\/span><\/div><div style="background:var(--g1);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 18px"><strong style="display:block;font-family:Cormorant Garamond,serif;font-size:22px;font-weight:700;color:var(--cream)">${vids.length}<\/strong><span style="font-size:9px;color:var(--ghost);letter-spacing:1px;text-transform:uppercase">Videos<\/span><\/div><div style="background:var(--g1);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 18px"><strong style="display:block;font-family:Cormorant Garamond,serif;font-size:22px;font-weight:700;color:var(--cream)">${mb} MB<\/strong><span style="font-size:9px;color:var(--ghost);letter-spacing:1px;text-transform:uppercase">Total<\/span><\/div>`:'';
+  if(!mediaFiles.length){grid.innerHTML='<div style="text-align:center;padding:52px 20px;color:var(--ghost);font-size:13px;line-height:2">📂 Sin archivos aún.<br>Arrastra imágenes o videos al área de arriba.<\/div>';return;}
+  grid.innerHTML=mediaFiles.map(f=>{
+    const isImg=f.type.startsWith('image'),isVid=f.type.startsWith('video');
+    let preview='';
+    if(isImg)preview=`<img style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:zoom-in" src="${f.data}" alt="${f.name}" loading="lazy" onclick="viewMedia(${f.id})">`;
+    else if(isVid)preview=`<div style="position:relative"><video style="width:100%;display:block;max-height:180px;background:#000;cursor:pointer" src="${f.data}" preload="metadata" onclick="viewMedia(${f.id})" title="Clic = pantalla completa"><\/video><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24px;pointer-events:none;background:rgba(0,0,0,.5);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center">▶<\/div><\/div>`;
+    else preview=`<div style="text-align:center;padding:32px;font-size:40px;background:rgba(255,255,255,.03);cursor:pointer" onclick="downloadMedia(${f.id})">📎<\/div>`;
+    return `<div style="background:var(--g1);border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;transition:transform .2s" onmouseenter="this.style.transform='translateY(-3px)'" onmouseleave="this.style.transform=''">${preview}<div style="padding:10px 12px"><div style="font-size:11px;font-weight:600;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${f.name}">${f.name}<\/div><div style="font-size:9px;color:var(--ghost);margin-top:2px">${isImg?'🖼 Imagen':isVid?'🎬 Video':'📎 Archivo'} · ${(f.size/1048576).toFixed(2)} MB · ${f.added}<\/div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="downloadMedia(${f.id})" style="flex:1;padding:6px 8px;background:rgba(114,212,138,.1);border:1px solid rgba(114,212,138,.25);border-radius:7px;color:#72d48a;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">⬇ Descargar<\/button><button onclick="deleteMedia(${f.id})" style="padding:6px 10px;background:rgba(192,68,68,.1);border:1px solid rgba(192,68,68,.25);border-radius:7px;color:#f48888;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">✕<\/button><\/div><\/div><\/div>`;
   }).join('');
 }
-function viewMedia(id){
-  var f=mediaFiles.find(function(x){return x.id===id;});
-  if(!f)return;
-  var o=document.createElement('div');
-  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(10px)';
-  o.onclick=function(){document.body.removeChild(o);};
-  var el;
-  if(f.type.startsWith('image')){
-    el=document.createElement('img');
-    el.src=f.data;
-    el.style.cssText='max-width:92vw;max-height:90vh;border-radius:10px;object-fit:contain';
-  } else if(f.type.startsWith('video')){
-    el=document.createElement('video');
-    el.src=f.data;el.controls=true;el.autoplay=true;
-    el.style.cssText='max-width:92vw;max-height:90vh;border-radius:10px';
-    el.onclick=function(e){e.stopPropagation();};
-  }
-  if(el)o.appendChild(el);
-  var dl=document.createElement('button');
-  dl.textContent='⬇ Descargar';
-  dl.style.cssText='position:absolute;bottom:24px;right:24px;padding:10px 20px;background:rgba(114,212,138,.2);border:1px solid rgba(114,212,138,.4);border-radius:10px;color:#72d48a;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit';
-  dl.onclick=function(e){e.stopPropagation();downloadMedia(f.id);};
-  o.appendChild(dl);
-  document.body.appendChild(o);
-}
-function downloadMedia(id){
-  var f=mediaFiles.find(function(x){return x.id===id;});
-  if(!f)return;
-  var a=document.createElement('a');
-  a.href=f.data;a.download=f.name;
-  document.body.appendChild(a);a.click();
-  setTimeout(function(){document.body.removeChild(a);},100);
-}
 
-function showThumb(src){
-  var o=document.createElement('div');
-  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer';
-  o.onclick=function(){document.body.removeChild(o);};
-  var img=document.createElement('img');
-  img.src=src;
-  img.style.cssText='max-width:92vw;max-height:92vh;border-radius:12px;object-fit:contain';
-  o.appendChild(img);
-  document.body.appendChild(o);
-}
-
-
-
-function buildAttach(items){
-  if(!items||!items.length)return '';
-  var html='<div class="post-attach-row">';
-  for(var i=0;i<items.length;i++){
-    var a=items[i];
-    if(a.type==='image'&&a.data){
-      html+='<img src="'+a.data+'" class="post-thumb" title="'+a.name+'" onclick="event.stopPropagation();showThumb(this.src)">';
-    } else if(a.type==='link'){
-      html+='<span class="post-link-chip">🔗<\/span>';
-    } else {
-      html+='<span class="post-file-chip">'+({audio:'🎵',file:'📎'}[a.type]||'📎')+'<\/span>';
-    }
-  }
-  html+='<\/div>';
-  return html;
-}
-
-function showThumb(src){
-  var o=document.createElement('div');
-  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer';
-  o.onclick=function(){document.body.removeChild(o);};
-  var img=document.createElement('img');
-  img.src=src;
-  img.style.cssText='max-width:92vw;max-height:90vh;border-radius:10px;object-fit:contain';
-  o.appendChild(img);
-  document.body.appendChild(o);
-}
-
-/* INIT */
-loadSP();
-loadMedia();
-renderCal();
-renderMedia();
-updateAnalyticsTimestamp();
-window.addEventListener('load',function(){
-  var z=document.getElementById('uploadZone');
-  if(!z)return;
-  z.addEventListener('dragover',function(e){e.preventDefault();z.classList.add('drag');});
-  z.addEventListener('dragleave',function(){z.classList.remove('drag');});
-  z.addEventListener('drop',function(e){e.preventDefault();z.classList.remove('drag');handleFiles(e.dataTransfer.files);});
+/* === KEYBOARD === */
+document.addEventListener('keydown',e=>{
+  const open=document.getElementById('mbg').style.opacity==='1';
+  const tag=(document.activeElement||{}).tagName||'';
+  const inField=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
+  if(e.key==='Escape'){closeModal();return;}
+  if(e.key==='Tab'&&!open&&!inField){e.preventDefault();openModal();return;}
+  if(e.key==='Enter'&&open&&tag!=='TEXTAREA'&&tag!=='BUTTON'){e.preventDefault();savePost();}
 });
+
+/* === DRAG DROP UPLOAD === */
+window.addEventListener('load',()=>{
+  const z=document.getElementById('uploadZone');
+  if(!z)return;
+  z.addEventListener('dragover',e=>{e.preventDefault();z.style.borderColor='var(--gold-l)';});
+  z.addEventListener('dragleave',()=>z.style.borderColor='');
+  z.addEventListener('drop',e=>{e.preventDefault();z.style.borderColor='';handleFiles(e.dataTransfer.files);});
+});
+
+/* === HERO COUNTER === */
+setTimeout(()=>{
+  var _hero=document.getElementById('hero');(_hero?_hero.querySelectorAll('[data-count]'):[]).forEach(function(el){
+    const t=+el.dataset.count,suf=el.dataset.suf||'',pre=el.dataset.pre||'';
+    if(t===0){el.textContent='0'+suf;return;}
+    let c=0;const tm=setInterval(()=>{c+=t/55;if(c>=t){el.textContent=pre+t+suf;clearInterval(tm);}else el.textContent=pre+Math.floor(c)+suf;},18);
+  });
+  },500);
+
+/* ── Render static sections ── */
+(function(){
+  function se(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;}
+  
+  se('chsList',CHANNELS.map(function(c){
+    return '<div class="ch rv"><div class="ch-ico" style="background:'+c.bg+'">'+c.ico+'<\/div><div class="ch-info"><div class="ch-badge" style="color:'+c.c+'">'+c.badge+'<\/div><div class="ch-name">'+c.name+'<\/div><div class="ch-desc">'+c.desc+'<\/div><\/div><div class="ch-kpi"><div class="ch-kpiv" style="color:'+c.c+'">'+c.kv+'<\/div><div class="ch-kpil">'+c.kl+'<\/div><\/div><\/div>';
+  }).join(''));
+  
+  se('personaScroll',PERSONAS_DATA.map(function(p){
+    return '<div class="pc rv" style="background:'+p.c+';border:1px solid '+p.bc+'"><div class="pc-emoji">'+p.e+'<\/div><div class="pc-name" style="color:'+p.tc+'">'+p.n+'<\/div><div class="pc-tag">'+p.tag+'<\/div><div class="pc-stat"><span class="pc-stat-l">Edad<\/span><span class="pc-stat-v">'+p.age+'<\/span><\/div><div class="pc-stat"><span class="pc-stat-l">Canal<\/span><span class="pc-stat-v">'+p.ch+'<\/span><\/div><div class="pc-stat"><span class="pc-stat-l">AOV<\/span><span class="pc-stat-v">'+p.aov+'<\/span><\/div><div class="pc-pain">⚠️ '+p.pain+'<\/div><div class="pc-trig">💡 '+p.trig+'<\/div><\/div>';
+  }).join(''));
+  
+  se('pdots',PERSONAS_DATA.map(function(_,i){return '<div class="sdot'+(i===0?' on':'')+'"><\/div>';}).join(''));
+  var ps=document.getElementById('personaScroll');
+  if(ps)ps.addEventListener('scroll',function(){
+    var idx=Math.round(ps.scrollLeft/(ps.scrollWidth/PERSONAS_DATA.length));
+    document.querySelectorAll('.sdot').forEach(function(d,i){d.classList.toggle('on',i===idx);});
+  });
+  
+  se('kwBody',KEYWORDS.map(function(k){
+    var vc=k.opp>=80?'var(--green-ll)':k.opp>=60?'var(--gold-l)':'var(--ghost)';
+    var tc=k.vol==='ALTO'?'tg':k.vol==='MED'?'tgold':'tb';
+    return '<tr><td style="font-weight:600;color:var(--cream)">'+k.kw+'<\/td><td><span class="tag '+tc+'">'+k.vol+'<\/span><\/td><td style="color:var(--ghost)">'+k.diff+'<\/td><td style="color:'+vc+'">'+k.opp+'%<\/td><td style="font-size:11px;color:var(--ghost)">'+k.act+'<\/td><\/tr>';
+  }).join(''));
+  
+  if(document.getElementById('kpiGrid'))renderKPIs();
+  
+  document.querySelectorAll('.rv').forEach(function(el){try{io&&io.observe(el);}catch(e){}});
+})();
+
+
+
+
+
+
+
+
+
+
 
 
 
